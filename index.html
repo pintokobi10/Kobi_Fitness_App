@@ -30,6 +30,7 @@ h2{font-size:20px;margin:10px 0 5px}h3{font-size:16px;margin:0 0 7px}
 .exercise{display:grid;grid-template-columns:62px 1fr auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
 .exercise:last-child{border:0}.thumb{width:62px;height:62px;border-radius:12px;background:#eaf2f9;display:grid;place-items:center;font-size:28px}
 .exercise strong{font-size:14px;display:block}.exercise small{color:var(--muted);font-size:12px}
+.exerciseImage{width:62px;height:62px;border-radius:12px;object-fit:cover;background:#eaf2f9}
 .check{width:23px;height:23px;accent-color:var(--green)}
 button,.btn{cursor:pointer}.primary{background:var(--blue);color:#fff;border:0;border-radius:12px;padding:12px 16px;font-weight:700}
 .secondary{background:#edf3f8;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 13px;font-weight:700}
@@ -63,6 +64,12 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 
  <main id="plan">
   <div class="row"><div><h2>תוכנית שבועית</h2><div class="muted">בחר יום כדי לראות את האימון שלך</div></div><span class="pill">שבוע <span id="weekLabel">1</span> מתוך 12</span></div>
+  <section class="card" style="padding:12px">
+   <div class="row">
+    <div style="flex:1;min-width:180px"><label for="planStartDate" style="margin-top:0">תאריך תחילת התוכנית</label><input id="planStartDate" type="date"></div>
+    <div class="muted" id="weekDateLabel"></div>
+   </div>
+  </section>
   <div class="daygrid" id="dayButtons"></div>
   <section class="card">
    <div class="row"><div><h3 id="workoutTitle">אימון</h3><div class="muted" id="workoutSub"></div></div><span class="pill" id="completedLabel">0/0 הושלמו</span></div>
@@ -127,26 +134,26 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <script>
 const workouts={
  sun:{name:"יום ראשון",title:"חזה, רגליים ובטן",items:[
- ["לחיצת חזה עם משקולות","3 × 10–12","שכב על ספסל, הורד את המשקולות בשליטה ודחוף מעלה בלי לנעול מרפקים."],
- ["סקוואט עם משקולת","3 × 12","החזק משקולת קרוב לחזה, שב לאחור לעומק נוח ושמור על גב ניטרלי."],
- ["לחיצת חזה בשיפוע","2 × 10","כוון את הספסל לשיפוע מתון ודחוף מעלה בשליטה."],
- ["דדליפט רומני","2 × 10","דחוף אגן לאחור, שמור משקולות קרוב לרגליים וגב ניטרלי."],
- ["Dead Bug","2 × 10 לכל צד","שכב על הגב והארך יד ורגל נגדיות תוך שמירה על גב תחתון יציב."],
- ["פלאנק","2 × 20–30 שניות","שמור גוף בקו ישר, כווץ בטן ונשום באופן רציף."]]},
+  ["לחיצת חזה עם משקולות","3 × 10–12","שכב על ספסל, הורד את המשקולות בשליטה ודחוף מעלה בלי לנעול מרפקים.","https://images.openai.com/static-rsc-4/A1h5toK4IFHO8QliHa2I25aB1C5PIvHY7cNz3JR2LZcs1etYvDOIn5SO4_Jr27ebRrZth3vi70PObiSDomyndDi_PvV211zjqCsooL343LlG7zs3UHtMCsIzw9_Kg8VV0EuBFDQJ5US1xZ4NDKCHyJ5hiG-18Id6Om1NjILLJZo?purpose=inline"],
+  ["סקוואט עם משקולת","3 × 12","החזק משקולת קרוב לחזה, שב לאחור לעומק נוח ושמור על גב ניטרלי.","https://images.openai.com/static-rsc-4/gX4Sr6C-X9exJfBT7qYV4KJ3TqwWPvF9lDw3_WbujtvOBTJFY6L6ZNWAz7dM41rnlWow3W2RWQeYJAD27y8_PIx2iEqJSsG3tI8_6LiDlRFy6h7mA4tZi8zR7Tb-EMOo44-qY7K0yMeuRZ6XfEFmjbsY4RUvxDl4C2GtkFoGWi8?purpose=inline"],
+  ["לחיצת חזה בשיפוע","2 × 10","כוון את הספסל לשיפוע מתון ודחוף מעלה בשליטה.","https://images.openai.com/static-rsc-4/ohykW5hB1CpqLWc0FBBOduhCdfvCEO9J-F32zrpvY9Dtao9XaqvzhInonZabkaOnI1UMfristGiwBgv38KtHIUg0dqmp78_CSosS0DA-m66LKMW5oGLpeRF-AsnrtWBTIM_qP6LvV4rWHQwsxIr_0zneLXcDu7lzsak3-FsXti4?purpose=inline"],
+  ["דדליפט רומני","2 × 10","דחוף אגן לאחור, שמור משקולות קרוב לרגליים וגב ניטרלי.","https://images.openai.com/static-rsc-4/bebiL5Qqj80Zrqtmsr3EoqYIU9q855EUBUxqbHAGxk81xIVPXs9WOJyla2PVP57pd1Rv6t3V41-VLSl3squW19i689yf0JfKydWjKfGhHjiTPRjtNmKHWUjj3T1Z52Gx8BNNzBxipKM2EZqpHvz7_Cg6zIC1FPsZh_1UaYTciDQ?purpose=inline"],
+  ["Dead Bug","2 × 10 לכל צד","שכב על הגב והארך יד ורגל נגדיות תוך שמירה על גב תחתון יציב.","https://images.openai.com/static-rsc-4/2P1NiFwaN773bOwJBkt1HCEWcSuHcWn1p3zvdlt_Aoik3V0VVVfC0n-6NFzWrTF4ntKiaQa5cHtLVHUZ1kG4M2zTIdUn2DWUXLXGpJS8wYasLRqH0vWC-ERz-AJU3uo0GbLDFR4jIlLoeC56qLsVfe5rgyJ_gM93nK-C3u9xzjg?purpose=inline"],
+  ["פלאנק","2 × 20–30 שניות","שמור גוף בקו ישר, כווץ בטן ונשום באופן רציף."]]},
  tue:{name:"יום שלישי",title:"גב, כתפיים וידיים",items:[
- ["משיכת פולי עליון לחזה","3 × 12","משוך את המוט/ידית לכיוון החזה. אל תמשוך מאחורי הראש."],
- ["חתירה עם משקולת","3 × 10 לכל צד","תמוך ביד על הספסל ומשוך מרפק לכיוון האגן."],
- ["לחיצת כתפיים בישיבה","2 × 10","השתמש במשקל קל, טווח תנועה נוח וללא כאב."],
- ["כפיפת מרפקים – יד קדמית","2 × 12","הצמד מרפקים לצדי הגוף והעלה ללא תנופה."],
- ["פשיטת מרפקים בפולי","2 × 12","הצמד מרפקים לצדי הגוף ויישר מטה בשליטה."],
- ["Bird Dog","2 × 10 לכל צד","מעמידת שש, הארך יד ורגל נגדיות ושמור אגן יציב."]]},
+  ["משיכת פולי עליון לחזה","3 × 12","משוך את המוט/ידית לכיוון החזה. אל תמשוך מאחורי הראש.","https://images.openai.com/static-rsc-4/Lx-XF0UObrFx_-Cls0KrafynjlB9iiKArlSKzNZ6p3RGH7pKZKZKZ7dM41rnlWow3W2RWQeYJAD27y8_PIx2iEqJSsG3tI8_6LiDlRFy6h7mA4tZi8zR7Tb-EMOo44-qY7K0yMeuRZ6XfEFmjbsY4RUvxDl4C2GtkFoGWi8?purpose=inline"],
+  ["חתירה עם משקולת","3 × 10 לכל צד","תמוך ביד על הספסל ומשוך מרפק לכיוון האגן.","https://images.openai.com/static-rsc-4/2cDwRyfRq5rMavo0eg9SeoCJl7hVJvNG9CAEjuxy0kQ8PGfaf_72zuWmpLFvvlVjuXufzYd3Hd2CPSlMBFvXMgb6IfoDNllfEFjqEesVAeb35lOtuav2rp1IuezQcrBJtzXN9eysG1G9zG6WW2VUOYePJRLUoBNCkpiShUjv98A?purpose=inline"],
+  ["לחיצת כתפיים בישיבה","2 × 10","השתמש במשקל קל, טווח תנועה נוח וללא כאב.","https://images.openai.com/static-rsc-4/FgSOHnPqM-wpu8dqQPQRoEWVOFAh9_mBTPLs0N4rE-IHrWR5x9P0RXuqUGdDI4Ezjhqlnes6D19FYfYSAe-k3bVVP-ae_v2HqBFxWLx-Xf8zZay_0uq_Vk2T8y1kqc02BZ27_DIwqiHHiqezYq68fbL_d45CrCLt2a9rSBl-cwvY?purpose=inline"],
+  ["כפיפת מרפקים – יד קדמית","2 × 12","הצמד מרפקים לצדי הגוף והעלה ללא תנופה.","https://images.openai.com/static-rsc-4/Ycqg7Jal5RMGhBYLiZfpAWji0FpL1KmRLM8bCBP9bwVtB0sgEdJTBCY7z_fWX11sxgX78f5z5RDD6C2wpHvvuGO6q_i4Nz-IgUSFFE3wgtm9U52LG3Hh_DeiBk9yskZnDr_YQ1F59zCNiRrN-2Qu_eJzkbdHILUXTnRx-gLDk?purpose=inline"],
+  ["פשיטת מרפקים בפולי","2 × 12","הצמד מרפקים לצדי הגוף ויישר מטה בשליטה.","https://images.openai.com/static-rsc-4/YDTHwFoM-wpu8dqQPQRoEWVOFAh9_mBTPLs0N4rE-IHrWR5x9P0RXuqUGdDI4Ezjhqlnes6D19FYfYSAe-k3bVVP-ae_v2HqBFxWLx-Xf8zZay_0uq_Vk2T8y1kqc02BZ27_DIwqiHHiqezYq68fbL_d45CrCLt2a9rSBl-cwvY?purpose=inline"],
+  ["Bird Dog","2 × 10 לכל צד","מעמידת שש, הארך יד ורגל נגדיות ושמור אגן יציב.","https://images.openai.com/static-rsc-4/7Bdb0CqSlS702nOrFgIHrp3Cyo_9BkGP3Hmu9BL_ioqDLtwkjy4FZeI_idWZeLmxN-b4fQNuUZy4Rje-bJG71kBPLrjYpG17t6FtAYY7VmGt9XId4T_T2fqKQdikzZZuw87y43KW0-hJW8ubEtyR6a5CaCo7Jjg-oHSmgQF_rIc?purpose=inline"]]},
  thu:{name:"יום חמישי",title:"רגליים, ישבן וחיזוק כללי",items:[
- ["עלייה על מדרגה יציבה","2 × 10 לכל רגל","השתמש במדרגה נמוכה ויציבה. עלה בשליטה והיעזר במעקה אם צריך."],
- ["גשר ישבן","3 × 12","שכב עם ברכיים כפופות והרם אגן תוך כיווץ הישבן."],
- ["הרמות עקבים","3 × 15","עלה על קצות האצבעות באיטיות והורד בשליטה."],
- ["לחיצת חזה על הרצפה","2 × 12","שכב על הרצפה ודחוף משקולות מעלה; המרפקים נעצרים ברצפה."],
- ["Face Pull בפולי","2 × 12","משוך חבל לכיוון הפנים, מרפקים פתוחים, בלי למשוך בכאב."],
- ["פלאנק צדי","2 × 20 שניות לכל צד","החזק גוף בקו ישר; אפשר להתחיל כשהברכיים על הרצפה."]]}
+ ["עלייה על מדרגה יציבה","2 × 10 לכל רגל","השתמש במדרגה נמוכה ויציבה. עלה בשליטה והיעזר במעקה אם צריך.","https://images.openai.com/static-rsc-4/pTl8ISXWJ_1aa23f31wyxisNznBISIJ0-Oc7OfhVFDCp0fMFONJ-yrS8V6GPPHJx7gjbK9P1zVnZZPetnsEGlv93g23IA1vyh8_mdujZTaR0s1blCqiR-kowrs0i6XRgD7ajKOJnG5Rrm4jGM5d2lefh_JojMQomOfGZfKb0LJc?purpose=inline"],
+ ["גשר ישבן","3 × 12","שכב עם ברכיים כפופות והרם אגן תוך כיווץ הישבן.","https://images.openai.com/static-rsc-4/rKzpdb0hqDFrx1BucVSXQmEy1PQbfQ-KxtMzqX1UqAffseTsoBch0fEY9t5WjyPfCVShbSAcYScgzEVGtOR4OkuC0mQ0kEIYsgiSiZiywqdw-uCLExw1VCGlvEB6q8nYUHarj8BSukQ1HM29i42VBmtPz1-hmHJlV66mBiHO4sg?purpose=inline"],
+ ["הרמות עקבים","3 × 15","עלה על קצות האצבעות באיטיות והורד בשליטה.","https://images.openai.com/static-rsc-4/TgE1KkpM7uFkJNkHyNaWad4p7c9a7BRwU0hkl0rP7EHBE0AvYwA14NItJO4wbaT4QGWEHbYQ7qG--0EtxlBs_4iL8px5Wwt4TzU83h8zuv0zxJLPYIcOADrladE6FcOuLtRT75yFXXuaKoIhl6jTgb1wpTRFewxyLmTkp2SqlI?purpose=inline"],
+ ["לחיצת חזה על הרצפה","2 × 12","שכב על הרצפה ודחוף משקולות מעלה; המרפקים נעצרים ברצפה.","https://images.openai.com/static-rsc-4/518B2hGFP17eXriU7o1dE4srP56s9fBzSOlZCzBSjSWfMlEHx9ruwRiDYvZ8LNTbu006TkJSlIHAmn3ui-GaQgjzDlpMbn5bo13sDIuW8E__OaTwLqIhLLLG9US8f5sAsHxY3cVwP6LlMhGHUNioAc7Dy0-8gJryJQ7DXh6--2Y?purpose=inline"],
+ ["Face Pull בפולי","2 × 12","משוך חבל לכיוון הפנים, מרפקים פתוחים, בלי למשוך בכאב.","https://images.openai.com/static-rsc-4/2kzB0ZuxkMydz8_28I8AvOo60VD7YGCKDpWgCVayb1WTyRKF79IFK_s7oeKwSbAbDe6iL8er_QncflhisySWCjyUoZzKyL5lGeZwABrtKVsSBqbG19I494f5kOrgOjrBYBLWFu84I0ZyWu1VLkj75ZQcVJoIAzOQwdnJtTzTQyI?purpose=inline"],
+ ["פלאנק צדי","2 × 20 שניות לכל צד","החזק גוף בקו ישר; אפשר להתחיל כשהברכיים על הרצפה.","https://images.openai.com/static-rsc-4/OKrUb2CX2QB-F-FCINmCajUL66jkWJ4QXBJ9D93Txc1NYekS8yxDQZJwBAAh5r9o0kb1XGn-droKX0nbR-1jGe7YH8LnD57n7IE_uHizdUTTKLdFPrHnvpIA3lG7l_droKX0nbR-1jGe7YH8LnD57n7IE_uHizdUTTKLdFPrHnvpIA3lG7lN5hV?purpose=inline"]]}
 };
 const icons=["🏋️","🦵","💪","↘️","🧘","⏱️"];
 let selected="sun",done=JSON.parse(localStorage.getItem("kfit_done")||"{}");
@@ -154,7 +161,40 @@ let measures=JSON.parse(localStorage.getItem("kfit_measures")||"[]");
 let logs=JSON.parse(localStorage.getItem("kfit_logs")||"[]");
 let seconds=90, timer=null, paused=false;
 const $=id=>document.getElementById(id);
-function saveDone(){localStorage.setItem("kfit_done",JSON.stringify(done))}
+const localIsoDate=date=>{let d=new Date(date);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
+const todayIso=()=>localIsoDate(new Date());
+let planStart=localStorage.getItem("kfit_plan_start")||todayIso();
+localStorage.setItem("kfit_plan_start",planStart);
+$("planStartDate").value=planStart;
+
+function getProgramWeek(){
+ const start=new Date(planStart+"T00:00:00");
+ const today=new Date(todayIso()+"T00:00:00");
+ const elapsed=Math.floor((today-start)/86400000/7);
+ return Math.max(1,Math.min(12,elapsed+1));
+}
+let currentWeek=getProgramWeek();
+let doneByWeek=JSON.parse(localStorage.getItem("kfit_done_by_week")||"{}");
+if(!doneByWeek[1] && Object.keys(done).length){doneByWeek[1]=done;localStorage.setItem("kfit_done_by_week",JSON.stringify(doneByWeek))}
+done=doneByWeek[currentWeek]||{};
+
+function saveDone(){
+ doneByWeek[currentWeek]=done;
+ localStorage.setItem("kfit_done_by_week",JSON.stringify(doneByWeek));
+ localStorage.setItem("kfit_done",JSON.stringify(done));
+}
+function renderWeek(){
+ currentWeek=getProgramWeek();
+ done=doneByWeek[currentWeek]||{};
+ $("weekStat").textContent=`${currentWeek}/12`;
+ $("weekLabel").textContent=currentWeek;
+ $("measureWeek").value=String(currentWeek);
+ const start=new Date(planStart+"T00:00:00");
+ const weekStart=new Date(start);weekStart.setDate(start.getDate()+((currentWeek-1)*7));
+ const weekEnd=new Date(weekStart);weekEnd.setDate(weekStart.getDate()+6);
+ const format=d=>d.toLocaleDateString("he-IL",{day:"numeric",month:"numeric"});
+ $("weekDateLabel").textContent=`${format(weekStart)}–${format(weekEnd)}`;
+}
 function renderDays(){
  $("dayButtons").innerHTML=Object.entries(workouts).map(([id,w])=>`<button class="daybtn ${id===selected?'active':''}" data-day="${id}">${w.name}<br><small>${w.title}</small></button>`).join("");
  document.querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>{selected=b.dataset.day;renderDays();renderWorkout()});
@@ -164,28 +204,29 @@ function renderWorkout(){
  $("workoutTitle").textContent=w.title;$("workoutSub").textContent=w.name+" · אימון כוח";
  $("completedLabel").textContent=checks.length+"/"+w.items.length+" הושלמו";
  $("workoutBar").style.width=(checks.length/w.items.length*100)+"%";
- $("exerciseList").innerHTML=w.items.map((it,i)=>`<div class="exercise"><div class="thumb">${icons[i]}</div><div><strong>${i+1}. ${it[0]}</strong><small>${it[1]}</small><div><button class="secondary" style="padding:5px 8px;margin-top:5px;font-size:11px" data-info="${i}">איך מבצעים?</button></div><div class="muted hidden" id="info${i}" style="margin-top:6px">${it[2]}</div></div><input class="check" type="checkbox" data-check="${i}" ${checks.includes(i)?"checked":""} aria-label="סמן בוצע"></div>`).join("");
+ $("exerciseList").innerHTML=w.items.map((it,i)=>`<div class="exercise">${it[3]?`<img class="exerciseImage" src="${it[3]}" alt="${it[0]}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling?.classList.remove('hidden')"><div class="thumb hidden">${icons[i]}</div>`:`<div class="thumb">${icons[i]}</div>`}<div><strong>${i+1}. ${it[0]}</strong><small>${it[1]}</small><div><button class="secondary" style="padding:5px 8px;margin-top:5px;font-size:11px" data-info="${i}">איך מבצעים?</button></div><div class="muted hidden" id="info${i}" style="margin-top:6px">${it[2]}</div></div><input class="check" type="checkbox" data-check="${i}" ${checks.includes(i)?"checked":""} aria-label="סמן בוצע"></div>`).join("");
  document.querySelectorAll("[data-check]").forEach(c=>c.onchange=()=>{let i=+c.dataset.check;done[selected]=done[selected]||[];done[selected]=c.checked?[...new Set([...done[selected],i])]:done[selected].filter(x=>x!==i);saveDone();renderWorkout()});
  document.querySelectorAll("[data-info]").forEach(b=>b.onclick=()=> $("info"+b.dataset.info).classList.toggle("hidden"));
 }
 function renderLibrary(){
- $("libraryList").innerHTML=Object.values(workouts).flatMap(w=>w.items).map((it,i)=>`<section class="card"><h3>${it[0]}</h3><div class="pill">${it[1]}</div><p class="muted">${it[2]}</p></section>`).join("");
+ $("libraryList").innerHTML=Object.values(workouts).flatMap(w=>w.items).map(it=>`<section class="card"><div class="row" style="align-items:flex-start">${it[3]?`<img class="exerciseImage" style="width:96px;height:96px" src="${it[3]}" alt="${it[0]}" loading="lazy">`:""}<div style="flex:1"><h3>${it[0]}</h3><div class="pill">${it[1]}</div><p class="muted">${it[2]}</p></div></div></section>`).join("");
 }
 function renderMeasures(){
  $("measureList").innerHTML=measures.length?measures.slice().reverse().map(m=>`<div class="row" style="padding:9px 0;border-bottom:1px solid var(--line)"><span>${m.date} · שבוע ${m.week}</span><strong>${m.weight||"—"} ק״ג · ${m.waist||"—"} ס״מ</strong></div>`).join(""):"עדיין אין מדידות. הוסף את המדידה הראשונה שלך.";
  $("logList").innerHTML=logs.length?logs.slice().reverse().map(x=>`<div style="padding:7px 0;border-bottom:1px solid var(--line)">${x.date} · ${x.exercise}: ${x.weight||"—"} ק״ג × ${x.reps||"—"} חזרות</div>`).join(""):"אין רישומי תרגילים עדיין.";
 }
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");["plan","progress","library","guide"].forEach(id=>$(id).classList.toggle("hidden",id!==b.dataset.tab));if(b.dataset.tab==="progress")renderMeasures()});
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");["plan","progress","library","guide"].forEach(id=>$(id).classList.toggle("hidden",id!==b.dataset.tab));renderWeek();if(b.dataset.tab==="progress")renderMeasures()});
 $("resetDay").onclick=()=>{if(confirm("לאפס את סימוני האימון הזה?")){done[selected]=[];saveDone();renderWorkout()}};
 $("timerStart").onclick=()=>{$("timerBox").classList.remove("hidden");if(timer)clearInterval(timer);seconds=90;paused=false;updateTimer();timer=setInterval(()=>{if(!paused&&seconds>0){seconds--;updateTimer()}else if(seconds===0){clearInterval(timer);timer=null; $("timerDisplay").textContent="מנוחה הסתיימה!"}},1000)};
 $("timerPause").onclick=()=>{paused=!paused;$("timerPause").textContent=paused?"המשך":"השהה"};
 $("timerReset").onclick=()=>{seconds=90;paused=true;updateTimer();$("timerPause").textContent="המשך"};
 function updateTimer(){$("timerDisplay").textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0")}
-$("measureDate").value=new Date().toISOString().slice(0,10);
+$("planStartDate").onchange=()=>{if(!$("planStartDate").value)return;planStart=$("planStartDate").value;localStorage.setItem("kfit_plan_start",planStart);renderWeek();renderWorkout()};
+$("measureDate").value=todayIso();
 $("saveMeasure").onclick=()=>{let m={date:$("measureDate").value,weight:$("measureWeight").value,waist:$("measureWaist").value,week:$("measureWeek").value};if(!m.weight&&!m.waist){alert("הזן משקל או היקף מותניים");return}measures.push(m);localStorage.setItem("kfit_measures",JSON.stringify(measures));$("measureWeight").value="";$("measureWaist").value="";renderMeasures()};
 $("saveLog").onclick=()=>{let x={date:new Date().toLocaleDateString("he-IL"),exercise:$("logExercise").value,weight:$("logWeight").value,reps:$("logReps").value};if(!x.exercise){alert("הזן שם תרגיל");return}logs.push(x);localStorage.setItem("kfit_logs",JSON.stringify(logs));$("logExercise").value="";$("logWeight").value="";$("logReps").value="";renderMeasures()};
-$("exportData").onclick=()=>{let blob=new Blob([JSON.stringify({done,measures,logs},null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="kobi-fitness-backup.json";a.click();URL.revokeObjectURL(a.href)};
-renderDays();renderWorkout();renderLibrary();renderMeasures();
+$("exportData").onclick=()=>{let blob=new Blob([JSON.stringify({planStart,doneByWeek,done,measures,logs},null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="kobi-fitness-backup.json";a.click();URL.revokeObjectURL(a.href)};
+renderWeek();renderDays();renderWorkout();renderLibrary();renderMeasures();
 if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js");
 </script>
 </body></html>
