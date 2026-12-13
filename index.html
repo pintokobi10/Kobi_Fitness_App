@@ -10,45 +10,25 @@
 <link rel="apple-touch-icon" href="images/kobi.jpeg">
 <title>Kobi Fitness – המאמן האישי שלי</title>
 <style>
-:root{--navy:#102a43;--blue:#1769aa;--green:#16845b;--bg:#f3f6fa;--card:#fff;--ink:#172b4d;--muted:#64748b;--line:#e3eaf2;--gold:#e5a000}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Noto Sans Hebrew",sans-serif}
-header{background:linear-gradient(135deg,#102a43,#1769aa);color:white;padding:22px 18px 26px;border-radius:0 0 24px 24px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:13px;opacity:.85}.logo{font-size:28px;font-weight:800}.tag{font-size:13px;opacity:.9;margin-top:6px}
-.wrap{max-width:760px;margin:auto;padding:14px 14px 100px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:-14px}
-.stat,.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 3px 12px #0b25400b}
-.stat{padding:13px 8px;text-align:center}.stat b{display:block;font-size:22px}.stat small{color:var(--muted)}
-nav{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:18px 0}
-nav button{border:1px solid var(--line);border-radius:12px;background:#fff;padding:11px 4px;color:var(--ink);font-weight:700}
-nav button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
-h2{font-size:20px;margin:10px 0 5px}h3{font-size:16px;margin:0 0 7px}
-.muted{color:var(--muted);font-size:13px;line-height:1.5}
-.card{padding:15px;margin:11px 0}
-.daygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
-.daybtn{padding:13px 7px;border:1px solid var(--line);border-radius:13px;background:#fff;text-align:center;font-weight:700;color:var(--ink)}
-.daybtn.active{border:2px solid var(--blue);background:#edf6ff}
-.progress{height:8px;background:#e8eef5;border-radius:20px;overflow:hidden;margin:9px 0}.progress span{display:block;height:100%;background:var(--green);width:0}
-.exercise{display:grid;grid-template-columns:62px 1fr auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
-.exercise:last-child{border:0}.thumb{width:62px;height:62px;border-radius:12px;background:#eaf2f9;display:grid;place-items:center;font-size:28px}
-.exercise strong{font-size:14px;display:block}.exercise small{color:var(--muted);font-size:12px}
-.exerciseImage{width:62px;height:62px;border-radius:12px;object-fit:contain;background:#eaf2f9}
-.check{width:23px;height:23px;accent-color:var(--green)}
-button,.btn{cursor:pointer}.primary{background:var(--blue);color:#fff;border:0;border-radius:12px;padding:12px 16px;font-weight:700}
-.secondary{background:#edf3f8;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 13px;font-weight:700}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-input,select{font:inherit;padding:11px;border:1px solid #cbd5e1;border-radius:10px;background:white;width:100%;min-width:0}
-label{font-size:13px;color:var(--muted);display:block;margin:8px 0 5px}
-.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.timer{font-size:38px;font-weight:800;text-align:center;margin:12px}
-.pill{background:#eaf5ef;color:#146c43;border-radius:30px;padding:5px 10px;font-size:12px;font-weight:700}
-.week{display:flex;align-items:center;gap:10px;margin:12px 0}.week b{background:#eaf2fa;border-radius:10px;padding:9px}
-.hidden{display:none!important}.notice{background:#fff7e6;border:1px solid #f5dfa7;padding:12px;border-radius:12px;font-size:13px;line-height:1.5}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+:root{--navy:#11233a;--blue:#246bfe;--green:#27a66a;--bg:#eef2f5;--card:#fff;--ink:#172033;--muted:#687386;--line:#dde5ec;--gold:#db9e28;--coral:#ef7157}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Noto Sans Hebrew",sans-serif;letter-spacing:0}
+header{background:var(--navy);color:white;padding:18px 18px 22px;border-radius:0 0 18px 18px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:12px;color:#b9c7d8}.logo{font-size:25px;font-weight:800;letter-spacing:0}.tag{font-size:12px;color:#dbe5ef;margin-top:5px}.coach-mark{width:48px;height:48px;border:1px solid #ffffff30;border-radius:50%;display:grid;place-items:center;font-size:26px;background:#ffffff10}
+.wrap{max-width:760px;margin:auto;padding:12px 12px 92px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:-12px}
+.stat,.card{background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 5px 18px #1a2b3d08}.stat{padding:12px 7px;text-align:center}.stat b{display:block;font-size:19px}.stat small{color:var(--muted);font-size:11px}
+nav{position:fixed;z-index:20;bottom:10px;left:50%;transform:translateX(-50%);width:min(520px,calc(100% - 20px));display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:5px;border:1px solid var(--line);border-radius:12px;background:#ffffffed;box-shadow:0 8px 28px #11233a24;backdrop-filter:blur(12px)}
+nav button{border:0;border-radius:8px;background:transparent;padding:7px 3px;color:var(--muted);font-weight:700;font-size:11px}.nav-icon{display:block;font-size:17px;margin-bottom:2px}nav button.active{background:#edf3ff;color:#1d5ed6}
+h2{font-size:20px;margin:10px 0 5px}h3{font-size:15px;margin:0 0 7px}.muted{color:var(--muted);font-size:12px;line-height:1.5}.card{padding:14px;margin:10px 0}.hero-card{background:linear-gradient(145deg,#1d3551,#11233a);color:white;padding:17px}.hero-card .muted{color:#becbd8}.hero-card .pill{background:#ffffff18;color:white}.daygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}.daybtn{min-height:68px;padding:9px 5px;border:1px solid var(--line);border-radius:8px;background:#fff;text-align:center;font-weight:750;color:var(--ink);font-size:12px}.daybtn small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.daybtn.active{border-color:var(--blue);background:#edf3ff;box-shadow:0 0 0 1px var(--blue)}
+.progress{height:7px;background:#e3e9ef;border-radius:20px;overflow:hidden;margin:9px 0}.progress span{display:block;height:100%;background:var(--green);width:0}.exercise{display:grid;grid-template-columns:56px 1fr auto;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}.exercise:last-child{border:0}.thumb{width:56px;height:56px;border-radius:8px;background:#edf3f7;display:grid;place-items:center;font-size:24px}.exercise strong{font-size:13px;display:block}.exercise small{color:var(--muted);font-size:11px}.exerciseImage{width:56px;height:56px;border-radius:8px;object-fit:cover;background:#edf3f7}.check{width:22px;height:22px;accent-color:var(--green)}
+button,.btn{cursor:pointer}.primary{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:11px 14px;font-weight:750}.secondary{background:#f5f7f9;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-weight:700}.row{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}input,select{font:inherit;padding:10px;border:1px solid #cbd5e1;border-radius:8px;background:white;width:100%;min-width:0}label{font-size:12px;color:var(--muted);display:block;margin:7px 0 5px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.timer{font-size:34px;font-weight:800;text-align:center;margin:10px}.pill{background:#eaf5ef;color:#146c43;border-radius:30px;padding:5px 9px;font-size:11px;font-weight:800}.week{display:flex;align-items:center;gap:10px;margin:10px 0}.week b{background:#edf3f8;border-radius:8px;padding:8px}.hidden{display:none!important}.notice{background:#fff8e8;border:1px solid #f1dda6;padding:12px;border-radius:8px;font-size:12px;line-height:1.5}footer{text-align:center;color:var(--muted);font-size:11px;padding:16px}.section-heading{display:flex;justify-content:space-between;align-items:flex-end;margin:13px 2px 6px}.section-heading h2{margin:0}.compact-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.compact-actions button{min-height:44px}
+.live-workout{position:fixed;z-index:50;inset:0;background:var(--bg);display:flex;flex-direction:column;overflow:auto}.live-head{background:var(--navy);color:white;padding:16px 18px}.live-body{width:min(620px,100%);margin:auto;padding:16px 14px 30px}.live-progress{height:6px;border-radius:20px;background:#dfe6ed;overflow:hidden}.live-progress span{display:block;height:100%;background:var(--green);transition:width .2s}.live-exercise-title{font-size:23px;margin:14px 0 4px}.set-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.set-grid input{text-align:center;font-weight:800}.set-grid label{text-align:center}.live-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.live-actions button{min-height:48px}.live-timer{text-align:center;font-size:52px;font-weight:850;padding:15px}.live-timer-box{background:var(--navy);color:white;border-radius:10px;margin-top:12px}.live-timer-box .secondary{color:white;background:#ffffff14;border-color:#ffffff24}.live-close{border:1px solid #ffffff33;background:#ffffff10;color:white;border-radius:8px;padding:8px 11px}
+chart-card{min-height:190px}.chart-wrap{height:180px;direction:ltr;overflow:hidden}.chart-wrap svg{width:100%;height:100%;display:block}.chart-empty{height:180px;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:12px}.chart-head{direction:rtl}.chart-legend{display:flex;gap:12px;font-size:11px;color:var(--muted)}.legend-dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-left:5px}.chart-select{width:auto;min-width:150px;padding:8px;font-size:12px}
+@media(max-width:420px){.exercise{grid-template-columns:52px 1fr auto}.exerciseImage,.thumb{width:52px;height:52px}.logo{font-size:23px}.daybtn{min-height:64px}.formgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header>
- <div class="top"><div><div class="brand">מאמן הכושר הביתי שלך</div><div class="logo">Kobi Fitness 💪</div><div class="tag">מתקדמים צעד אחר צעד · 12 שבועות</div></div><div style="font-size:42px">🏋️</div></div>
+ <div class="top"><div><div class="brand">מאמן הכושר הביתי שלך</div><div class="logo">Kobi Fitness</div><div class="tag">התוכנית האישית · 12 שבועות</div></div><div class="coach-mark">🏋️</div></div>
 </header>
 <div class="wrap">
  <section class="stats">
@@ -56,15 +36,20 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
   <div class="stat"><b>85</b><small>ק״ג התחלתי</small></div>
   <div class="stat"><b id="weekStat">1/12</b><small>שבוע בתוכנית</small></div>
  </section>
- <nav>
-  <button class="active" data-tab="plan">האימונים</button>
-  <button data-tab="progress">ההתקדמות</button>
-  <button data-tab="library">תרגילים</button>
-  <button data-tab="guide">הנחיות</button>
+ <nav aria-label="ניווט ראשי">
+  <button class="active" data-tab="plan"><span class="nav-icon">◫</span>האימונים</button>
+  <button data-tab="progress"><span class="nav-icon">↗</span>התקדמות</button>
+  <button data-tab="library"><span class="nav-icon">▦</span>תרגילים</button>
+  <button data-tab="guide"><span class="nav-icon">i</span>הנחיות</button>
  </nav>
 
  <main id="plan">
-  <div class="row"><div><h2>תוכנית שבועית</h2><div class="muted">בחר יום כדי לראות את האימון שלך</div></div><span class="pill">שבוע <span id="weekLabel">1</span> מתוך 12</span></div>
+  <section class="card hero-card">
+   <div class="row"><span class="pill">האימון הפעיל · שבוע <span id="heroWeek">1</span></span><span id="heroPercent" class="pill">0% הושלם</span></div>
+   <h2 id="heroWorkoutTitle" style="margin:12px 0 4px">חזה, רגליים ובטן</h2>
+   <div class="muted" id="heroWorkoutSub">יום ראשון · 6 תרגילים</div>
+  </section>
+  <div class="section-heading"><div><h2>תוכנית שבועית</h2><div class="muted">בחר יום כדי לראות את האימון שלך</div></div><span class="pill">שבוע <span id="weekLabel">1</span> מתוך 12</span></div>
   <section class="card" style="padding:12px">
    <div class="row">
     <div style="flex:1;min-width:180px"><label for="planStartDate" style="margin-top:0">תאריך תחילת התוכנית</label><input id="planStartDate" type="date"></div>
@@ -78,8 +63,9 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
    <div id="exerciseList"></div>
    <div class="row" style="margin-top:12px">
     <button class="secondary" id="resetDay">איפוס סימונים</button>
-    <button class="primary" id="timerStart">⏱️ הפעלת שעון מנוחה</button>
-   </div>
+    <button class="primary" id="startWorkout">התחל אימון</button>
+  </div>
+  <div class="row" style="margin-top:8px"><button class="secondary" id="timerStart" style="width:100%">⏱️ הפעלת שעון מנוחה</button></div>
    <div id="timerBox" class="hidden">
     <div class="timer" id="timerDisplay">01:30</div>
     <div class="row"><button class="secondary" id="timerPause">השהה</button><button class="secondary" id="timerReset">איפוס שעון</button></div>
@@ -95,7 +81,22 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
  </main>
 
  <main id="progress" class="hidden">
-  <h2>יומן ההתקדמות שלי</h2><p class="muted">הנתונים נשמרים בדפדפן במכשיר הזה.</p>
+  <div class="section-heading"><div><h2>יומן ההתקדמות שלי</h2><p class="muted" style="margin:3px 0">הנתונים נשמרים בדפדפן במכשיר הזה.</p></div></div>
+  <section class="card">
+   <div class="stats" style="margin:0">
+    <div class="stat"><b id="metricWeight">—</b><small>משקל עדכני</small></div>
+    <div class="stat"><b id="metricWaist">—</b><small>מותניים</small></div>
+    <div class="stat"><b id="metricLogs">0</b><small>רישומי עומס</small></div>
+   </div>
+  </section>
+  <section class="card chart-card">
+   <div class="row chart-head"><h3>משקל והיקף</h3><div class="chart-legend"><span><i class="legend-dot" style="background:#246bfe"></i>משקל</span><span><i class="legend-dot" style="background:#27a66a"></i>מותניים</span></div></div>
+   <div id="bodyChart" class="chart-wrap"></div>
+  </section>
+  <section class="card chart-card">
+   <div class="row chart-head"><h3>התקדמות בעומסים</h3><select id="exerciseChartSelect" class="chart-select"><option value="">בחר תרגיל</option></select></div>
+   <div id="loadChart" class="chart-wrap"></div>
+  </section>
   <section class="card">
    <h3>רישום מדידה</h3>
    <div class="formgrid">
@@ -132,6 +133,22 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
  </main>
  <footer>Kobi Fitness · גרסה ראשונה · הנתונים נשמרים במכשיר זה</footer>
 </div>
+<div id="liveWorkout" class="live-workout hidden" role="dialog" aria-modal="true" aria-label="אימון פעיל">
+ <div class="live-head"><div class="row"><div><div class="muted" style="color:#bdc9d6">אימון פעיל</div><strong id="liveWorkoutTitle">אימון</strong></div><button id="liveClose" class="live-close">סיום</button></div></div>
+ <div class="live-body">
+  <div class="live-progress"><span id="liveProgressBar"></span></div>
+  <div class="muted" id="liveExerciseCount"></div>
+  <h2 class="live-exercise-title" id="liveExerciseTitle"></h2>
+  <p class="muted" id="liveExerciseGuide"></p>
+  <div class="set-grid">
+   <div><label for="liveSet">סט נוכחי</label><input id="liveSet" type="number" min="1" value="1"></div>
+   <div><label for="liveWeight">משקל (ק״ג)</label><input id="liveWeight" type="number" step="0.5" inputmode="decimal" placeholder="0"></div>
+   <div><label for="liveReps">חזרות</label><input id="liveReps" type="number" inputmode="numeric" placeholder="10"></div>
+  </div>
+  <div class="live-actions"><button id="liveCompleteSet" class="primary">סיימתי סט</button><button id="liveSkipExercise" class="secondary">תרגיל הבא</button></div>
+  <div id="liveRestBox" class="live-timer-box hidden"><div class="live-timer" id="liveRestTimer">01:30</div><div class="row" style="padding:0 12px 12px"><button id="liveRestPause" class="secondary">השהה</button><button id="liveRestReset" class="secondary">איפוס מנוחה</button></div></div>
+ </div>
+</div>
 <script>
 const workouts={
  sun:{name:"יום ראשון",title:"חזה, רגליים ובטן",items:[
@@ -161,6 +178,8 @@ let selected="sun",done=JSON.parse(localStorage.getItem("kfit_done")||"{}");
 let measures=JSON.parse(localStorage.getItem("kfit_measures")||"[]");
 let logs=JSON.parse(localStorage.getItem("kfit_logs")||"[]");
 let seconds=90, timer=null, paused=false;
+let liveIndex=0, liveSet=1, liveStarted=false;
+let liveRestSeconds=90, liveRestTimer=null, liveRestPaused=false;
 const $=id=>document.getElementById(id);
 const localIsoDate=date=>{let d=new Date(date);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
 const todayIso=()=>localIsoDate(new Date());
@@ -189,6 +208,7 @@ function renderWeek(){
  done=doneByWeek[currentWeek]||{};
  $("weekStat").textContent=`${currentWeek}/12`;
  $("weekLabel").textContent=currentWeek;
+ $("heroWeek").textContent=currentWeek;
  $("measureWeek").value=String(currentWeek);
  const start=new Date(planStart+"T00:00:00");
  const weekStart=new Date(start);weekStart.setDate(start.getDate()+((currentWeek-1)*7));
@@ -204,7 +224,11 @@ function renderWorkout(){
  let w=workouts[selected],checks=done[selected]||[];
  $("workoutTitle").textContent=w.title;$("workoutSub").textContent=w.name+" · אימון כוח";
  $("completedLabel").textContent=checks.length+"/"+w.items.length+" הושלמו";
- $("workoutBar").style.width=(checks.length/w.items.length*100)+"%";
+ const workoutPercent=Math.round(checks.length/w.items.length*100);
+ $("workoutBar").style.width=workoutPercent+"%";
+ $("heroWorkoutTitle").textContent=w.title;
+ $("heroWorkoutSub").textContent=w.name+" · "+w.items.length+" תרגילים";
+ $("heroPercent").textContent=workoutPercent+"% הושלם";
  $("exerciseList").innerHTML=w.items.map((it,i)=>`<div class="exercise">${it[3]?`<img class="exerciseImage" src="${it[3]}" alt="${it[0]}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling?.classList.remove('hidden')"><div class="thumb hidden">${icons[i]}</div>`:`<div class="thumb">${icons[i]}</div>`}<div><strong>${i+1}. ${it[0]}</strong><small>${it[1]}</small><div><button class="secondary" style="padding:5px 8px;margin-top:5px;font-size:11px" data-info="${i}">איך מבצעים?</button></div><div class="muted hidden" id="info${i}" style="margin-top:6px">${it[2]}</div></div><input class="check" type="checkbox" data-check="${i}" ${checks.includes(i)?"checked":""} aria-label="סמן בוצע"></div>`).join("");
  document.querySelectorAll("[data-check]").forEach(c=>c.onchange=()=>{let i=+c.dataset.check;done[selected]=done[selected]||[];done[selected]=c.checked?[...new Set([...done[selected],i])]:done[selected].filter(x=>x!==i);saveDone();renderWorkout()});
  document.querySelectorAll("[data-info]").forEach(b=>b.onclick=()=> $("info"+b.dataset.info).classList.toggle("hidden"));
@@ -212,12 +236,123 @@ function renderWorkout(){
 function renderLibrary(){
  $("libraryList").innerHTML=Object.values(workouts).flatMap(w=>w.items).map(it=>`<section class="card"><div class="row" style="align-items:flex-start">${it[3]?`<img class="exerciseImage" style="width:96px;height:96px" src="${it[3]}" alt="${it[0]}" loading="lazy">`:""}<div style="flex:1"><h3>${it[0]}</h3><div class="pill">${it[1]}</div><p class="muted">${it[2]}</p></div></div></section>`).join("");
 }
+function renderLiveExercise(){
+ const items=workouts[selected].items;
+ if(liveIndex>=items.length){finishWorkout();return}
+ const item=items[liveIndex];
+ $("liveWorkoutTitle").textContent=workouts[selected].title;
+ $("liveExerciseCount").textContent=`תרגיל ${liveIndex+1} מתוך ${items.length}`;
+ $("liveExerciseTitle").textContent=item[0];
+ $("liveExerciseGuide").textContent=item[2];
+ $("liveSet").value=liveSet;
+ $("liveProgressBar").style.width=Math.round(liveIndex/items.length*100)+"%";
+}
+function startWorkout(){
+ liveIndex=0;liveSet=1;liveStarted=true;
+ $("liveWorkout").classList.remove("hidden");
+ renderLiveExercise();
+}
+function startLiveRest(){
+ $("liveRestBox").classList.remove("hidden");
+ if(liveRestTimer)clearInterval(liveRestTimer);
+ liveRestSeconds=90;liveRestPaused=false;
+ $("liveRestPause").textContent="השהה";
+ updateLiveRest();
+ liveRestTimer=setInterval(()=>{if(!liveRestPaused&&liveRestSeconds>0){liveRestSeconds--;updateLiveRest()}else if(liveRestSeconds===0){clearInterval(liveRestTimer);liveRestTimer=null;$("liveRestTimer").textContent="מנוחה הסתיימה!"}},1000);
+}
+function updateLiveRest(){ $("liveRestTimer").textContent=String(Math.floor(liveRestSeconds/60)).padStart(2,"0")+":"+String(liveRestSeconds%60).padStart(2,"0") }
+function completeLiveSet(){
+ const exercise=workouts[selected].items[liveIndex][0];
+ const weight=$("liveWeight").value;
+ const reps=$("liveReps").value;
+ if(!weight&&!reps){alert("הזן משקל וחזרות כדי לשמור את הסט");return}
+ logs.push({date:new Date().toLocaleDateString("he-IL"),exercise,weight,reps,set:liveSet,week:currentWeek});
+ localStorage.setItem("kfit_logs",JSON.stringify(logs));
+ liveSet++;
+ $("liveSet").value=liveSet;
+ renderMeasures();
+ startLiveRest();
+}
+function finishWorkout(){
+ $("liveWorkout").classList.add("hidden");
+ if(liveRestTimer)clearInterval(liveRestTimer);
+ $("liveProgressBar").style.width="100%";
+ done[selected]=workouts[selected].items.map((_,i)=>i);
+ saveDone();renderWorkout();
+}
+function lineChart(containerId, series, options={}){
+ const container=$(containerId);
+ if(!series.length||series.every(s=>s.values.length===0)){
+  container.innerHTML='<div class="chart-empty">אין מספיק נתונים להצגת מגמה</div>';return;
+ }
+ const width=600,height=180,padding={top:12,right:18,bottom:28,left:18};
+ const all=series.flatMap(s=>s.values.map(v=>v.value));
+ const min=options.fixedMin??Math.min(...all);const max=options.fixedMax??Math.max(...all);
+ const span=max-min||1;
+ const count=Math.max(...series.map(s=>s.values.length));
+ const x=i=>padding.left+(count===1?0:i*(width-padding.left-padding.right)/(count-1));
+ const y=v=>height-padding.bottom-(v-min)/span*(height-padding.top-padding.bottom);
+ let grid="";
+ for(let i=0;i<5;i++){const gy=padding.top+i*(height-padding.top-padding.bottom)/4;grid+=`<line x1="${padding.left}" y1="${gy}" x2="${width-padding.right}" y2="${gy}" stroke="#e2e8ef" stroke-width="1"/>`}
+ let labels="";
+ const dateLabels=series[0].values;
+ const labelIndexes=[0,Math.floor((count-1)/2),count-1].filter((n,i,a)=>a.indexOf(n)===i);
+ labelIndexes.forEach(i=>{if(dateLabels[i]){labels+=`<text x="${x(i)}" y="${height-7}" text-anchor="middle" font-size="10" fill="#7c8796">${dateLabels[i].label||""}</text>`}});
+ let paths="";
+ series.forEach(s=>{
+  if(!s.values.length)return;
+  const pts=s.values.map((v,i)=>`${x(i)},${y(v.value)}`).join(" ");
+  if(s.values.length>1){paths+=`<polyline points="${pts}" fill="none" stroke="${s.color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`}
+  s.values.forEach((v,i)=>{paths+=`<circle cx="${x(i)}" cy="${y(v.value)}" r="4" fill="white" stroke="${s.color}" stroke-width="2"><title>${v.value} ${s.unit||""}</title></circle>`});
+ });
+ container.innerHTML=`<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="גרף מגמה"><g>${grid}${labels}${paths}</g></svg>`;
+}
+function renderBodyChart(){
+ const dated=[...measures].filter(m=>m.date).sort((a,b)=>a.date.localeCompare(b.date));
+ const weightValues=dated.filter(m=>m.weight).map(m=>({label:m.date.slice(5),value:+m.weight}));
+ const waistValues=dated.filter(m=>m.waist).map(m=>({label:m.date.slice(5),value:+m.waist}));
+ if(!weightValues.length&&!waistValues.length){$("bodyChart").innerHTML='<div class="chart-empty">הוסף משקל או היקף כדי לראות מגמה</div>';return}
+ const series=[];
+ if(weightValues.length)series.push({values:weightValues,color:"#246bfe",unit:"ק״ג"});
+ if(waistValues.length)series.push({values:waistValues,color:"#27a66a",unit:"ס״מ"});
+ const weight=weightValues.map(v=>v.value);const waist=waistValues.map(v=>v.value);const all=[...weight,...waist];
+ const min=Math.floor(Math.min(...all)*0.9);const max=Math.ceil(Math.max(...all)*1.1);
+ lineChart("bodyChart",series,{fixedMin:min,fixedMax:max});
+}
+function renderLoadChart(){
+ const names=[...new Set(logs.map(x=>x.exercise).filter(Boolean))];
+ const select=$("exerciseChartSelect");
+ const current=select.value;
+ select.innerHTML='<option value="">בחר תרגיל</option>'+names.map(name=>`<option value="${name.replace(/"/g,"&quot;")}">${name}</option>`).join("");
+ if(names.includes(current))select.value=current;
+ const chosen=select.value||names[0]||"";
+ if(chosen&&!names.includes(chosen)){select.value=""}
+ const finalName=select.value||names[0]||"";
+ if(!finalName){$("loadChart").innerHTML='<div class="chart-empty">שמור תוצאה בתרגיל כדי לראות עומס</div>';return}
+ const values=logs.filter(x=>x.exercise===finalName&&x.weight).map(x=>({label:x.date,value:+x.weight}));
+ if(!values.length){$("loadChart").innerHTML='<div class="chart-empty">אין נתוני משקל לתרגיל זה</div>';return}
+ lineChart("loadChart",[{values,color:"#ef7157",unit:"ק״ג"}],{fixedMin:0});
+}
 function renderMeasures(){
+ const latestWeight=[...measures].reverse().find(m=>m.weight);
+ const latestWaist=[...measures].reverse().find(m=>m.waist);
+ $("metricWeight").textContent=latestWeight?latestWeight.weight+" ק״ג":"—";
+ $("metricWaist").textContent=latestWaist?latestWaist.waist+" ס״מ":"—";
+ $("metricLogs").textContent=logs.length;
  $("measureList").innerHTML=measures.length?measures.slice().reverse().map(m=>`<div class="row" style="padding:9px 0;border-bottom:1px solid var(--line)"><span>${m.date} · שבוע ${m.week}</span><strong>${m.weight||"—"} ק״ג · ${m.waist||"—"} ס״מ</strong></div>`).join(""):"עדיין אין מדידות. הוסף את המדידה הראשונה שלך.";
  $("logList").innerHTML=logs.length?logs.slice().reverse().map(x=>`<div style="padding:7px 0;border-bottom:1px solid var(--line)">${x.date} · ${x.exercise}: ${x.weight||"—"} ק״ג × ${x.reps||"—"} חזרות</div>`).join(""):"אין רישומי תרגילים עדיין.";
+ renderBodyChart();renderLoadChart();
 }
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");["plan","progress","library","guide"].forEach(id=>$(id).classList.toggle("hidden",id!==b.dataset.tab));renderWeek();if(b.dataset.tab==="progress")renderMeasures()});
+$("exerciseChartSelect").onchange=renderLoadChart;
 $("resetDay").onclick=()=>{if(confirm("לאפס את סימוני האימון הזה?")){done[selected]=[];saveDone();renderWorkout()}};
+$("startWorkout").onclick=startWorkout;
+$("liveClose").onclick=()=>{$("liveWorkout").classList.add("hidden");if(liveRestTimer)clearInterval(liveRestTimer)};
+$("liveCompleteSet").onclick=completeLiveSet;
+$("liveSkipExercise").onclick=()=>{liveIndex++;liveSet=1;if(liveRestTimer){clearInterval(liveRestTimer);liveRestTimer=null}$("liveRestBox").classList.add("hidden");renderLiveExercise()};
+$("liveRestPause").onclick=()=>{liveRestPaused=!liveRestPaused;$("liveRestPause").textContent=liveRestPaused?"המשך":"השהה"};
+$("liveRestReset").onclick=()=>{liveRestSeconds=90;liveRestPaused=true;updateLiveRest();$("liveRestPause").textContent="המשך"};
+$("liveSet").onchange=()=>{liveSet=Math.max(1,+$("liveSet").value||1);$("liveSet").value=liveSet};
 $("timerStart").onclick=()=>{$("timerBox").classList.remove("hidden");if(timer)clearInterval(timer);seconds=90;paused=false;updateTimer();timer=setInterval(()=>{if(!paused&&seconds>0){seconds--;updateTimer()}else if(seconds===0){clearInterval(timer);timer=null; $("timerDisplay").textContent="מנוחה הסתיימה!"}},1000)};
 $("timerPause").onclick=()=>{paused=!paused;$("timerPause").textContent=paused?"המשך":"השהה"};
 $("timerReset").onclick=()=>{seconds=90;paused=true;updateTimer();$("timerPause").textContent="המשך"};
