@@ -363,6 +363,10 @@ $("saveMeasure").onclick=()=>{let m={date:$("measureDate").value,weight:$("measu
 $("saveLog").onclick=()=>{let x={date:new Date().toLocaleDateString("he-IL"),exercise:$("logExercise").value,weight:$("logWeight").value,reps:$("logReps").value};if(!x.exercise){alert("הזן שם תרגיל");return}logs.push(x);localStorage.setItem("kfit_logs",JSON.stringify(logs));$("logExercise").value="";$("logWeight").value="";$("logReps").value="";renderMeasures()};
 $("exportData").onclick=()=>{let blob=new Blob([JSON.stringify({planStart,doneByWeek,done,measures,logs},null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="kobi-fitness-backup.json";a.click();URL.revokeObjectURL(a.href)};
 renderWeek();renderDays();renderWorkout();renderLibrary();renderMeasures();
-if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js");
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){
+ navigator.serviceWorker.register("./sw.js").then(registration=>registration.update()).catch(()=>{});
+ let refreshing=false;
+ navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!refreshing){refreshing=true;location.reload()}});
+}
 </script>
 </body></html>
