@@ -1,4 +1,4 @@
-const CACHE="kobi-fitness-v14";const FILES=["./","./index.html","./manifest.webmanifest","./icon.svg","./images/kobi.jpeg","./images/calf-raises.jpg","./images/floor-chest-press.jpg"];
+const CACHE="kobi-fitness-v15";const FILES=["./","./index.html","./manifest.webmanifest","./icon.svg","./images/kobi.jpeg","./images/calf-raises.jpg","./images/floor-chest-press.jpg"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith("kobi-fitness-")&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{

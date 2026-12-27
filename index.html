@@ -163,6 +163,10 @@ label{font-weight:650}
     <div class="stat"><b id="metricLogs">0</b><small>רישומי עומס</small></div>
    </div>
   </section>
+  <section class="card">
+   <div class="row"><div><h3>סיכום אימונים</h3><div class="muted">השבוע הנוכחי</div></div><span class="pill" id="weeklyWorkoutCount">0 אימונים</span></div>
+   <div id="workoutHistory" class="muted" style="margin-top:12px">עדיין לא הושלמו אימונים.</div>
+  </section>
   <section class="card chart-card">
    <div class="row chart-head"><h3>משקל והיקף</h3><div class="chart-legend"><span><i class="legend-dot" style="background:#246bfe"></i>משקל</span><span><i class="legend-dot" style="background:#27a66a"></i>מותניים</span></div></div>
    <div id="bodyChart" class="chart-wrap"></div>
@@ -189,7 +193,15 @@ label{font-weight:650}
    <button class="secondary" id="saveLog" style="width:100%;margin-top:10px">שמור תוצאה</button>
    <div id="logList" class="muted" style="margin-top:12px"></div>
   </section>
-  <button class="secondary" id="exportData" style="width:100%">ייצוא הנתונים לקובץ גיבוי</button>
+  <section class="card">
+   <h3>גיבוי הנתונים</h3>
+   <p class="muted">הנתונים נשמרים במכשיר הזה בלבד. ייבוא גיבוי מחליף את הנתונים הקיימים; יצא גיבוי לפני העברה או שחזור.</p>
+   <div class="compact-actions">
+    <button class="secondary" id="exportData">ייצוא גיבוי</button>
+    <button class="secondary" id="importData">ייבוא גיבוי</button>
+   </div>
+   <input id="backupFile" class="hidden" type="file" accept=".json,application/json">
+  </section>
  </main>
 
  <main id="bloodPressure" class="hidden">
@@ -276,8 +288,10 @@ let selected="sun",done=JSON.parse(localStorage.getItem("kfit_done")||"{}");
 let measures=JSON.parse(localStorage.getItem("kfit_measures")||"[]");
 let logs=JSON.parse(localStorage.getItem("kfit_logs")||"[]");
 let bloodPressureRecords=JSON.parse(localStorage.getItem("kfit_blood_pressure")||"[]");
+let workoutHistory=JSON.parse(localStorage.getItem("kfit_workout_history")||"[]");
 let seconds=90, timer=null, paused=false;
 let liveIndex=0, liveSet=1, liveStarted=false;
+let liveWorkoutStartedAt=0;
 let liveRestSeconds=90, liveRestTimer=null, liveRestPaused=false;
 const $=id=>document.getElementById(id);
 const localIsoDate=date=>{let d=new Date(date);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
@@ -301,6 +315,13 @@ function saveDone(){
  doneByWeek[currentWeek]=done;
  localStorage.setItem("kfit_done_by_week",JSON.stringify(doneByWeek));
  localStorage.setItem("kfit_done",JSON.stringify(done));
+}
+function recordWorkoutCompletion(durationSeconds=0){
+ const entry={date:todayIso(),day:selected,title:workouts[selected].title,week:currentWeek,durationSeconds};
+ try{localStorage.setItem("kfit_workout_history",JSON.stringify([...workoutHistory,entry]))}
+ catch(error){console.error("Unable to save workout history",error);alert("האימון הושלם, אך לא ניתן לשמור את היסטוריית האימונים. בדוק את שטח האחסון ונסה שוב.");return false}
+ workoutHistory.push(entry);
+ return true;
 }
 function renderWeek(){
  currentWeek=getProgramWeek();
@@ -329,7 +350,7 @@ function renderWorkout(){
  $("heroWorkoutSub").textContent=w.name+" · "+w.items.length+" תרגילים";
  $("heroPercent").textContent=workoutPercent+"% הושלם";
  $("exerciseList").innerHTML=w.items.map((it,i)=>`<div class="exercise">${it[3]?`<img class="exerciseImage" src="${it[3]}" alt="${it[0]}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling?.classList.remove('hidden')"><div class="thumb hidden">${icons[i]}</div>`:`<div class="thumb">${icons[i]}</div>`}<div><strong>${i+1}. ${it[0]}</strong><small>${it[1]}</small><div><button class="secondary" style="padding:5px 8px;margin-top:5px;font-size:11px" data-info="${i}">איך מבצעים?</button></div><div class="muted hidden" id="info${i}" style="margin-top:6px">${it[2]}</div></div><input class="check" type="checkbox" data-check="${i}" ${checks.includes(i)?"checked":""} aria-label="סמן בוצע"></div>`).join("");
- document.querySelectorAll("[data-check]").forEach(c=>c.onchange=()=>{let i=+c.dataset.check;done[selected]=done[selected]||[];done[selected]=c.checked?[...new Set([...done[selected],i])]:done[selected].filter(x=>x!==i);saveDone();renderWorkout()});
+ document.querySelectorAll("[data-check]").forEach(c=>c.onchange=()=>{let i=+c.dataset.check;done[selected]=done[selected]||[];const wasComplete=done[selected].length===workouts[selected].items.length;done[selected]=c.checked?[...new Set([...done[selected],i])]:done[selected].filter(x=>x!==i);saveDone();if(!wasComplete&&done[selected].length===workouts[selected].items.length)recordWorkoutCompletion();renderWorkout()});
  document.querySelectorAll("[data-info]").forEach(b=>b.onclick=()=> $("info"+b.dataset.info).classList.toggle("hidden"));
 }
 function renderLibrary(){
@@ -348,6 +369,7 @@ function renderLiveExercise(){
 }
 function startWorkout(){
  liveIndex=0;liveSet=1;liveStarted=true;
+ liveWorkoutStartedAt=Date.now();
  $("liveWorkout").classList.remove("hidden");
  renderLiveExercise();
 }
@@ -376,6 +398,7 @@ function finishWorkout(){
  $("liveWorkout").classList.add("hidden");
  if(liveRestTimer)clearInterval(liveRestTimer);
  $("liveProgressBar").style.width="100%";
+ recordWorkoutCompletion(Math.max(0,Math.round((Date.now()-liveWorkoutStartedAt)/1000)));
  done[selected]=workouts[selected].items.map((_,i)=>i);
  saveDone();renderWorkout();
 }
@@ -422,7 +445,7 @@ function renderLoadChart(){
  const names=[...new Set(logs.map(x=>x.exercise).filter(Boolean))];
  const select=$("exerciseChartSelect");
  const current=select.value;
- select.innerHTML='<option value="">בחר תרגיל</option>'+names.map(name=>`<option value="${name.replace(/"/g,"&quot;")}">${name}</option>`).join("");
+ select.replaceChildren(new Option("בחר תרגיל",""),...names.map(name=>new Option(name,name)));
  if(names.includes(current))select.value=current;
  const chosen=select.value||names[0]||"";
  if(chosen&&!names.includes(chosen)){select.value=""}
@@ -438,9 +461,32 @@ function renderMeasures(){
  $("metricWeight").textContent=latestWeight?latestWeight.weight+" ק״ג":"—";
  $("metricWaist").textContent=latestWaist?latestWaist.waist+" ס״מ":"—";
  $("metricLogs").textContent=logs.length;
- $("measureList").innerHTML=measures.length?measures.slice().reverse().map(m=>`<div class="row" style="padding:9px 0;border-bottom:1px solid var(--line)"><span>${m.date} · שבוע ${m.week}</span><strong>${m.weight||"—"} ק״ג · ${m.waist||"—"} ס״מ</strong></div>`).join(""):"עדיין אין מדידות. הוסף את המדידה הראשונה שלך.";
- $("logList").innerHTML=logs.length?logs.slice().reverse().map(x=>`<div style="padding:7px 0;border-bottom:1px solid var(--line)">${x.date} · ${x.exercise}: ${x.weight||"—"} ק״ג × ${x.reps||"—"} חזרות</div>`).join(""):"אין רישומי תרגילים עדיין.";
- renderBodyChart();renderLoadChart();
+ const measureList=$("measureList");measureList.replaceChildren();
+ if(measures.length)measures.slice().reverse().forEach(m=>{const row=document.createElement("div");row.className="row";row.style.cssText="padding:9px 0;border-bottom:1px solid var(--line)";const date=document.createElement("span");date.textContent=`${m.date} · שבוע ${m.week}`;const values=document.createElement("strong");values.textContent=`${m.weight||"—"} ק״ג · ${m.waist||"—"} ס״מ`;row.append(date,values);measureList.append(row)});
+ else measureList.textContent="עדיין אין מדידות. הוסף את המדידה הראשונה שלך.";
+ const logList=$("logList");logList.replaceChildren();
+ if(logs.length)logs.slice().reverse().forEach(item=>{const row=document.createElement("div");row.style.cssText="padding:7px 0;border-bottom:1px solid var(--line)";row.textContent=`${item.date} · ${item.exercise}: ${item.weight||"—"} ק״ג × ${item.reps||"—"} חזרות`;logList.append(row)});
+ else logList.textContent="אין רישומי תרגילים עדיין.";
+ renderBodyChart();renderLoadChart();renderWorkoutHistory();
+}
+function renderWorkoutHistory(){
+ const thisWeek=workoutHistory.filter(entry=>entry.week===currentWeek);
+ $("weeklyWorkoutCount").textContent=`${thisWeek.length} ${thisWeek.length===1?"אימון":"אימונים"}`;
+ const container=$("workoutHistory");
+ container.replaceChildren();
+ if(!workoutHistory.length){container.textContent="עדיין לא הושלמו אימונים.";return}
+ const entries=workoutHistory.slice().reverse().slice(0,8);
+ entries.forEach(entry=>{
+  const row=document.createElement("div");
+  row.className="row";
+  row.style.cssText="padding:9px 0;border-bottom:1px solid var(--line)";
+  const date=document.createElement("span");
+  date.textContent=new Date(`${entry.date}T00:00:00`).toLocaleDateString("he-IL",{day:"numeric",month:"short"});
+  const detail=document.createElement("strong");
+  const duration=entry.durationSeconds>=60?` · ${Math.round(entry.durationSeconds/60)} דק׳`:"";
+  detail.textContent=`${entry.title} · שבוע ${entry.week}${duration}`;
+  row.append(date,detail);container.append(row);
+ });
 }
 function saveBloodPressureRecords(records){
  try{localStorage.setItem("kfit_blood_pressure",JSON.stringify(records))}
@@ -503,7 +549,59 @@ $("bloodPressureForm").onsubmit=event=>{
 };
 $("saveMeasure").onclick=()=>{let m={date:$("measureDate").value,weight:$("measureWeight").value,waist:$("measureWaist").value,week:$("measureWeek").value};if(!m.weight&&!m.waist){alert("הזן משקל או היקף מותניים");return}measures.push(m);localStorage.setItem("kfit_measures",JSON.stringify(measures));$("measureWeight").value="";$("measureWaist").value="";renderMeasures()};
 $("saveLog").onclick=()=>{let x={date:new Date().toLocaleDateString("he-IL"),exercise:$("logExercise").value,weight:$("logWeight").value,reps:$("logReps").value};if(!x.exercise){alert("הזן שם תרגיל");return}logs.push(x);localStorage.setItem("kfit_logs",JSON.stringify(logs));$("logExercise").value="";$("logWeight").value="";$("logReps").value="";renderMeasures()};
-$("exportData").onclick=()=>{let blob=new Blob([JSON.stringify({planStart,doneByWeek,done,measures,logs,bloodPressureRecords},null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="kobi-fitness-backup.json";a.click();URL.revokeObjectURL(a.href)};
+$("exportData").onclick=()=>{let blob=new Blob([JSON.stringify({version:2,planStart,doneByWeek,done,measures,logs,bloodPressureRecords,workoutHistory},null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="kobi-fitness-backup.json";a.click();URL.revokeObjectURL(a.href)};
+function isRecord(value){return value!==null&&typeof value==="object"&&!Array.isArray(value)}
+function isIsoDate(value){if(typeof value!=="string"||! /^\d{4}-\d{2}-\d{2}$/.test(value))return false;const date=new Date(`${value}T00:00:00`);return !Number.isNaN(date.getTime())&&localIsoDate(date)===value}
+function validOptionalNumber(value){return value===""||value===undefined||value===null||(typeof value==="number"&&Number.isFinite(value))||(typeof value==="string"&&value.trim()!==""&&Number.isFinite(Number(value)))}
+function validateBackup(data){
+ if(!isRecord(data)||!["planStart","doneByWeek","done","measures","logs","bloodPressureRecords","workoutHistory"].some(key=>Object.hasOwn(data,key)))throw new Error("הקובץ אינו גיבוי תקין של Kobi Fitness.");
+ if(data.version!==undefined&&data.version!==2)throw new Error("גרסת קובץ הגיבוי אינה נתמכת.");
+ if(data.planStart!==undefined&&!isIsoDate(data.planStart))throw new Error("תאריך תחילת התוכנית בגיבוי אינו תקין.");
+ const isCompletionMap=days=>isRecord(days)&&Object.entries(days).every(([day,checks])=>!!workouts[day]&&Array.isArray(checks)&&checks.every(index=>Number.isInteger(index)&&index>=0&&index<workouts[day].items.length));
+ const completion=data.doneByWeek??(data.done?{[currentWeek]:data.done}:{});
+ if(!isRecord(completion)||Object.entries(completion).some(([week,days])=>!/^([1-9]|1[0-2])$/.test(week)||!isCompletionMap(days))||(data.done!==undefined&&!isCompletionMap(data.done)))throw new Error("נתוני השלמת האימונים בגיבוי אינם תקינים.");
+ const importedMeasures=data.measures??[];
+ if(!Array.isArray(importedMeasures)||importedMeasures.some(item=>!isRecord(item)||!isIsoDate(item.date)||!validOptionalNumber(item.weight)||!validOptionalNumber(item.waist)||!Number.isInteger(Number(item.week))||Number(item.week)<1||Number(item.week)>12))throw new Error("רישומי המדידות בגיבוי אינם תקינים.");
+ const importedLogs=data.logs??[];
+ if(!Array.isArray(importedLogs)||importedLogs.some(item=>!isRecord(item)||typeof item.date!=="string"||item.date.length>32||!/^[\d./-]+$/.test(item.date)||typeof item.exercise!=="string"||!item.exercise.trim()||item.exercise.length>120||!validOptionalNumber(item.weight)||!validOptionalNumber(item.reps)))throw new Error("רישומי התרגילים בגיבוי אינם תקינים.");
+ const importedBloodPressure=data.bloodPressureRecords??[];
+ if(!Array.isArray(importedBloodPressure)||importedBloodPressure.some(item=>!isRecord(item)||!isIsoDate(item.date)||!Number.isInteger(Number(item.systolic))||Number(item.systolic)<1||Number(item.systolic)>300||!Number.isInteger(Number(item.diastolic))||Number(item.diastolic)<1||Number(item.diastolic)>200||!Number.isInteger(Number(item.heartRate))||Number(item.heartRate)<1||Number(item.heartRate)>250))throw new Error("רישומי לחץ הדם בגיבוי אינם תקינים.");
+ const importedHistory=data.workoutHistory??[];
+ if(!Array.isArray(importedHistory)||importedHistory.some(item=>!isRecord(item)||!isIsoDate(item.date)||!workouts[item.day]||typeof item.title!=="string"||item.title.length>120||!Number.isInteger(item.week)||item.week<1||item.week>12||!Number.isFinite(item.durationSeconds)||item.durationSeconds<0))throw new Error("היסטוריית האימונים בגיבוי אינה תקינה.");
+ return {planStart:data.planStart||todayIso(),doneByWeek:completion,done:data.done??completion[currentWeek]??{},measures:importedMeasures,logs:importedLogs,bloodPressureRecords:importedBloodPressure,workoutHistory:importedHistory};
+}
+$("importData").onclick=()=>$("backupFile").click();
+$("backupFile").onchange=async event=>{
+ const file=event.target.files[0];
+ if(!file)return;
+ try{
+  if(file.size>10*1024*1024)throw new Error("קובץ הגיבוי גדול מדי (מקסימום 10 מגה-בייט).");
+  const imported=validateBackup(JSON.parse(await file.text()));
+  if(!confirm("ייבוא הגיבוי יחליף את הנתונים הקיימים במכשיר הזה. מומלץ לייצא גיבוי של הנתונים הנוכחיים לפני ההמשך. להמשיך?"))return;
+  const storageValues={
+   kfit_plan_start:imported.planStart,
+   kfit_done_by_week:JSON.stringify(imported.doneByWeek),
+   kfit_done:JSON.stringify(imported.done),
+   kfit_measures:JSON.stringify(imported.measures),
+   kfit_logs:JSON.stringify(imported.logs),
+   kfit_blood_pressure:JSON.stringify(imported.bloodPressureRecords),
+   kfit_workout_history:JSON.stringify(imported.workoutHistory)
+  };
+  const previousValues=Object.fromEntries(Object.keys(storageValues).map(key=>[key,localStorage.getItem(key)]));
+  try{Object.entries(storageValues).forEach(([key,value])=>localStorage.setItem(key,value))}
+  catch(error){
+   let rollbackFailed=false;
+   Object.entries(previousValues).forEach(([key,value])=>{try{if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,value)}catch(rollbackError){rollbackFailed=true;console.error("Unable to restore app data after failed backup import",rollbackError)}});
+   if(rollbackFailed)throw new Error("ייבוא הגיבוי נכשל ולא ניתן לשחזר את כל הנתונים הקודמים. יצא גיבוי של הנתונים שנשארו במכשיר.");
+   throw error;
+  }
+  planStart=imported.planStart;doneByWeek=imported.doneByWeek;done=imported.done;measures=imported.measures;logs=imported.logs;bloodPressureRecords=imported.bloodPressureRecords;workoutHistory=imported.workoutHistory;
+  $("planStartDate").value=planStart;
+  renderWeek();renderWorkout();renderMeasures();renderBloodPressure();
+  alert("הגיבוי יובא בהצלחה.");
+ }catch(error){console.error("Unable to import Kobi Fitness backup",error);alert(error instanceof SyntaxError?"לא ניתן לקרוא את קובץ הגיבוי. ודא שבחרת קובץ JSON תקין.":error.message||"ייבוא הגיבוי נכשל. הנתונים הקיימים לא הוחלפו.")}
+ finally{$("backupFile").value=""}
+};
 renderWeek();renderDays();renderWorkout();renderLibrary();renderMeasures();renderBloodPressure();
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
  navigator.serviceWorker.register("./sw.js").then(registration=>registration.update()).catch(()=>{});
