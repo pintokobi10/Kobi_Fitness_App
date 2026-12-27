@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#102a43">
+<meta name="theme-color" content="#17251c">
 <meta name="description" content="Kobi Fitness - המאמן האישי שלך">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -28,11 +28,80 @@ button:hover{filter:brightness(.97)}.primary:hover{background:#1d55c4;transform:
 @media(max-width:420px){.exercise{grid-template-columns:52px 1fr auto}.exerciseImage,.thumb{width:52px;height:52px}.logo{font-size:23px}.daybtn{min-height:64px}.formgrid{grid-template-columns:1fr}.hero-card{padding:18px}.hero-card h2{font-size:21px}.stats{gap:7px}.stat{padding:12px 5px}}
 @media(max-width:520px){.bp-form{grid-template-columns:1fr 1fr}.bp-form button{grid-column:1/-1}nav button{font-size:10px;padding-left:1px;padding-right:1px}.nav-icon{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+:root{--navy:#17251c;--blue:#315d37;--green:#4c7d35;--bg:#f3f5f0;--card:#fff;--ink:#17221a;--muted:#738075;--line:#e4e9e1;--gold:#d4a444;--coral:#dc7658;--radius-sm:14px;--radius-card:20px;--shadow-card:0 8px 28px #1c2b1d0b}
+body{background:var(--bg);font-family:Inter,"Segoe UI","Noto Sans Hebrew",sans-serif;line-height:1.55}
+header{background:linear-gradient(120deg,#1a2a20,#111b15);padding:22px 20px 34px;border-radius:0 0 30px 30px;box-shadow:none}
+header .top{max-width:900px;margin:auto}
+.brand{font-size:11px;font-weight:700;letter-spacing:.08em;color:#b4c3b3}
+.logo{font-size:27px;letter-spacing:-.04em}
+.tag{font-size:13px;color:#d0d8cd}
+.coach-mark{width:54px;height:54px;border:1px solid #ffffff30;border-radius:50%;display:block;object-fit:cover;background:#050505}
+.wrap{max-width:900px;padding:18px 18px calc(112px + env(safe-area-inset-bottom))}
+.stats{gap:12px}
+.stat{padding:16px 10px;border-radius:18px;box-shadow:0 6px 20px #1c2b1d08}
+.stat b{font-size:23px;letter-spacing:-.04em}
+.stat small{font-size:11px;font-weight:600}
+nav{bottom:calc(14px + env(safe-area-inset-bottom));width:min(590px,calc(100% - 24px));gap:5px;padding:7px;border-color:#e7ebe4;border-radius:20px;box-shadow:0 12px 35px #16231820}
+nav button{padding:8px 4px;border-radius:14px;font-size:11px}
+.nav-icon{font-size:19px}
+nav button.active{background:#eaf2e4;color:#315d37}
+h2{font-size:23px;letter-spacing:-.025em}
+h3{font-size:16px;letter-spacing:-.01em}
+.card{padding:18px;margin:14px 0;border-radius:20px;box-shadow:var(--shadow-card)}
+.hero-card{position:relative;isolation:isolate;min-height:218px;padding:24px;border:0;border-radius:24px;background:linear-gradient(115deg,#1b2b21 0%,#233b28 68%,#2a472e 100%);box-shadow:0 16px 34px #18251b26;overflow:hidden}
+.hero-card::after{content:"";position:absolute;z-index:-1;left:7px;bottom:-34px;width:185px;height:185px;background:url("./images/kobi.jpeg") center 26%/cover no-repeat;border-radius:50%;opacity:.74;mask-image:linear-gradient(90deg,#000 30%,transparent 100%)}
+.hero-card .pill{background:#ffffff17;color:#eaf1e6;border:1px solid #ffffff1c}
+.hero-card h2{max-width:70%;font-size:27px;margin:16px 0 5px!important}
+.hero-card .muted{color:#c0ccbe}
+.hero-start{margin-top:18px;min-width:164px;box-shadow:0 8px 20px #070e0940}
+.primary{background:#c7ed64;color:#182418;border-radius:13px;padding:12px 17px;font-weight:800}
+.primary:hover{background:#b9e34f;transform:translateY(-1px)}
+.secondary{background:#f8faf6;border-color:#e3e9e0;border-radius:13px}
+.section-heading{margin:23px 2px 10px}
+.daygrid{gap:10px;margin:14px 0}
+.daybtn{min-height:78px;border-radius:16px;padding:11px 8px;font-size:13px;box-shadow:0 3px 12px #17251c08}
+.daybtn small{font-size:10px}
+.daybtn.active{border-color:#638a4e;background:#edf4e8;box-shadow:0 0 0 1px #638a4e;color:#274a2d}
+.progress{height:8px;background:#edf0ea;border-radius:30px}
+.progress span{background:linear-gradient(90deg,#638c46,#b2d751);border-radius:30px}
+.exercise{grid-template-columns:60px 1fr auto;gap:12px;padding:14px 0}
+.thumb,.exerciseImage{width:60px;height:60px;border-radius:13px}
+.exercise strong{font-size:14px}
+.exercise small{font-size:12px}
+input,select{border-color:#dce4d9;border-radius:13px;padding:11px 13px}
+label{font-weight:650}
+.pill{background:#edf4e8;color:#355b32;padding:6px 10px;border-radius:30px}
+.notice{border-color:#eee1b9;border-radius:15px}
+.live-workout{background:var(--bg)}
+.live-head{background:#17251c;padding:17px 20px}
+.live-body{padding-top:22px}
+.live-timer-box{background:#17251c;border-radius:18px}
+.bp-table th,.bp-table td{padding:14px 10px}
+@media(min-width:760px){
+ .wrap{padding-left:24px;padding-right:24px}
+ .hero-card{padding:28px 30px}
+ .hero-card::after{left:25px;width:215px;height:215px}
+ .hero-card h2{font-size:30px}
+ .card{padding:20px}
+}
+@media(max-width:520px){
+ header{padding:18px 16px 31px}
+ .wrap{padding-left:13px;padding-right:13px}
+ .hero-card{min-height:205px;padding:19px}
+ .hero-card::after{left:-24px;bottom:-22px;width:146px;height:146px;opacity:.62}
+ .hero-card h2{max-width:74%;font-size:22px}
+ .stats{gap:8px}
+ .stat{padding:13px 6px}
+ .stat b{font-size:20px}
+ .card{padding:16px}
+ .exercise{grid-template-columns:52px 1fr auto;gap:9px}
+ .thumb,.exerciseImage{width:52px;height:52px}
+}
 </style>
 </head>
 <body>
 <header>
- <div class="top"><div><div class="brand">מאמן הכושר הביתי שלך</div><div class="logo">Kobi Fitness</div><div class="tag">התוכנית האישית · 12 שבועות</div></div><div class="coach-mark">🏋️</div></div>
+ <div class="top"><div><div class="brand">מאמן הכושר הביתי שלך</div><div class="logo">Kobi Fitness</div><div class="tag">התוכנית האישית · 12 שבועות</div></div><img class="coach-mark" src="./images/kobi.jpeg" alt="קובי"></div>
 </header>
 <div class="wrap">
  <section class="stats">
@@ -160,7 +229,7 @@ button:hover{filter:brightness(.97)}.primary:hover{background:#1d55c4;transform:
   <section class="card"><h3>תזונה והתאוששות</h3><p>הקפד על חלבון בכל ארוחה, ירקות, שתייה ושינה מספקת. יעד חלבון התחלתי שהוצע: כ-120–135 גרם ביום, בכפוף להתאמה רפואית.</p></section>
   <div class="notice">התוכנית היא בסיס כללי. אם יש מחלת לב, לחץ דם לא מאוזן, פציעה או כאב משמעותי, קבל אישור והכוונה רפואית. הפסק תרגיל שמייצר כאב חד, סחרחורת או קוצר נשימה חריג.</div>
  </main>
- <footer>Kobi Fitness · גרסה ראשונה · הנתונים נשמרים במכשיר זה</footer>
+ <footer>Kobi Fitness · מתחזקים בקצב שלך · הנתונים נשמרים במכשיר זה</footer>
 </div>
 <div id="liveWorkout" class="live-workout hidden" role="dialog" aria-modal="true" aria-label="אימון פעיל">
  <div class="live-head"><div class="row"><div><div class="muted" style="color:#bdc9d6">אימון פעיל</div><strong id="liveWorkoutTitle">אימון</strong></div><button id="liveClose" class="live-close">סיום</button></div></div>
