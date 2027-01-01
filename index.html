@@ -44,7 +44,24 @@ button:hover{filter:brightness(.97)}.primary:hover{background:#1d55c4;transform:
 @keyframes demo-arrow{0%,44%{transform:translateY(5px)}50%,94%{transform:translateY(-5px)}100%{transform:translateY(5px)}}
 @media(prefers-reduced-motion:reduce){.demo-visual img,.demo-fallback,.demo-motion{animation:none}}
 .chart-card{min-height:190px}.chart-wrap{height:180px;direction:ltr;overflow:hidden}.chart-wrap svg{width:100%;height:100%;display:block}.chart-empty{height:180px;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:12px}.chart-head{direction:rtl}.chart-legend{display:flex;gap:12px;font-size:11px;color:var(--muted)}.legend-dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-left:5px}.chart-select{width:auto;min-width:150px;padding:8px;font-size:12px}
-.bp-form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:end}.bp-form button{grid-column:1/-1}.bp-table-wrap{overflow-x:auto}.bp-table{width:100%;min-width:500px;border-collapse:collapse;text-align:right}.bp-table th,.bp-table td{padding:12px 9px;border-bottom:1px solid var(--line);white-space:nowrap}.bp-table th{color:var(--muted);font-size:12px;font-weight:700}.bp-table td{font-size:13px;font-weight:650}.bp-table tbody tr:last-child td{border-bottom:0}.bp-table .bp-empty{text-align:center;color:var(--muted);padding:24px 12px;font-weight:400}
+.bp-form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:end}.bp-form button{grid-column:1/-1}.bp-table-wrap{width:100%;overflow:hidden}.bp-table{width:100%;table-layout:fixed;border-collapse:collapse;text-align:right}.bp-table th,.bp-table td{padding:10px 5px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.bp-table th{color:var(--muted);font-size:11px;font-weight:700}.bp-table td{font-size:12px;font-weight:650}.bp-table tbody tr:last-child td{border-bottom:0}.bp-table .bp-empty{text-align:center;color:var(--muted);padding:24px 12px;font-weight:400}
+.live-exercise-image-wrap{height:210px;margin:14px 0;border-radius:18px;background:linear-gradient(145deg,#e7efe2,#f8faf6);overflow:hidden;display:grid;place-items:center}
+.live-exercise-image{width:100%;height:100%;object-fit:contain}
+.live-exercise-fallback{font-size:66px}
+.last-weight{margin-top:4px;font-size:10px!important}
+.live-demo-link{margin:2px 0 12px}
+.workout-summary{position:fixed;z-index:60;inset:0;overflow:auto;background:var(--bg);padding:20px 14px calc(30px + env(safe-area-inset-bottom))}
+.summary-content{width:min(620px,100%);margin:0 auto}
+.summary-exercise{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.summary-exercise:last-child{border-bottom:0}
+.summary-exercise strong{min-width:0;overflow-wrap:anywhere}
+.summary-note{width:100%;min-height:96px;resize:vertical;padding:11px 13px;border:1px solid #dce4d9;border-radius:13px;font:inherit}
+.bp-chart-legend{display:flex;flex-wrap:wrap;gap:12px;font-size:11px;color:var(--muted);margin-bottom:8px}
+.history-entry{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.history-entry:last-child{border-bottom:0}
+.history-detail{min-width:0;text-align:right}
+.history-detail strong{display:block;font-size:13px;overflow-wrap:anywhere}
+.history-note{margin-top:3px}
 @media(max-width:420px){.exercise{grid-template-columns:52px 1fr auto}.exerciseImage,.thumb{width:52px;height:52px}.logo{font-size:23px}.daybtn{min-height:64px}.formgrid{grid-template-columns:1fr}.hero-card{padding:18px}.hero-card h2{font-size:21px}.stats{gap:7px}.stat{padding:12px 5px}}
 @media(max-width:520px){.bp-form{grid-template-columns:1fr 1fr}.bp-form button{grid-column:1/-1}nav button{font-size:10px;padding-left:1px;padding-right:1px}.nav-icon{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
@@ -126,7 +143,7 @@ label{font-weight:650}
 <div class="wrap">
  <section class="stats">
   <div class="stat"><b>56</b><small>גיל</small></div>
-  <div class="stat"><b>85</b><small>ק״ג התחלתי</small></div>
+  <div class="stat"><b id="weightStat">85</b><small>ק״ג משקל</small></div>
   <div class="stat"><b id="weekStat">1/12</b><small>שבוע בתוכנית</small></div>
  </section>
  <nav aria-label="ניווט ראשי">
@@ -139,12 +156,12 @@ label{font-weight:650}
 
  <main id="plan">
   <section class="card hero-card">
-   <div class="row"><span class="pill">האימון הפעיל · שבוע <span id="heroWeek">1</span></span><span id="heroPercent" class="pill">0% הושלם</span></div>
+   <div class="row"><span class="pill" id="heroWorkoutBadge">האימון הפעיל · שבוע 1</span><span id="heroPercent" class="pill">0% הושלם</span></div>
    <h2 id="heroWorkoutTitle" style="margin:12px 0 4px">חזה, רגליים ובטן</h2>
    <div class="muted" id="heroWorkoutSub">יום ראשון · 6 תרגילים</div>
    <button class="primary hero-start" id="startWorkout">התחל אימון <span aria-hidden="true">←</span></button>
   </section>
-  <div class="section-heading"><div><h2>תוכנית שבועית</h2><div class="muted">בחר יום כדי לראות את האימון שלך</div></div><span class="pill">שבוע <span id="weekLabel">1</span> מתוך 12</span></div>
+  <div class="section-heading"><div><h2>תוכנית שבועית</h2><div class="muted">בחר יום ושבוע כדי לראות את האימון שלך</div></div><label style="width:auto;margin:0">שבוע <select id="weekSelect" class="chart-select" aria-label="בחירת שבוע בתוכנית"></select></label></div>
   <section class="card" style="padding:12px">
    <div class="row">
     <div style="flex:1;min-width:180px"><label for="planStartDate" style="margin-top:0">תאריך תחילת התוכנית</label><input id="planStartDate" type="date"></div>
@@ -187,6 +204,10 @@ label{font-weight:650}
    <div class="row"><div><h3>סיכום אימונים</h3><div class="muted">השבוע הנוכחי</div></div><span class="pill" id="weeklyWorkoutCount">0 אימונים</span></div>
    <div id="workoutHistory" class="muted" style="margin-top:12px">עדיין לא הושלמו אימונים.</div>
   </section>
+   <section class="card">
+    <h3>היסטוריית אימונים</h3>
+    <div id="completedWorkoutHistory" class="muted" style="margin-top:8px">עדיין לא הושלמו אימונים.</div>
+   </section>
   <section class="card chart-card">
    <div class="row chart-head"><h3>משקל והיקף</h3><div class="chart-legend"><span><i class="legend-dot" style="background:#246bfe"></i>משקל</span><span><i class="legend-dot" style="background:#27a66a"></i>מותניים</span></div></div>
    <div id="bodyChart" class="chart-wrap"></div>
@@ -236,6 +257,11 @@ label{font-weight:650}
     <button class="primary" type="submit">שמור מדידה</button>
    </form>
   </section>
+  <section class="card chart-card">
+   <div class="row chart-head"><h3>מגמת לחץ דם</h3></div>
+   <div class="bp-chart-legend"><span><i class="legend-dot" style="background:#315d37"></i>סיסטולי</span><span><i class="legend-dot" style="background:#4b83c4"></i>דיאסטולי</span><span><i class="legend-dot" style="background:#c97869"></i>מעל הסף</span></div>
+   <div id="bloodPressureChart" class="chart-wrap"></div>
+  </section>
   <section class="card">
    <div class="row"><h3>המדידות שלי</h3><span class="pill" id="bloodPressureCount">0 מדידות</span></div>
    <div class="bp-table-wrap">
@@ -269,16 +295,33 @@ label{font-weight:650}
   <div class="live-progress"><span id="liveProgressBar"></span></div>
   <div class="muted" id="liveExerciseCount"></div>
   <h2 class="live-exercise-title" id="liveExerciseTitle"></h2>
+  <div class="live-exercise-image-wrap">
+   <img id="liveExerciseImage" class="live-exercise-image" alt="" hidden>
+   <div id="liveExerciseFallback" class="live-exercise-fallback" aria-hidden="true">🏋️</div>
+  </div>
   <p class="muted" id="liveExerciseGuide"></p>
+  <button id="liveDemo" class="secondary live-demo-link" type="button">איך מבצעים? הצג הדגמה</button>
   <div class="set-grid">
    <div><label for="liveSet">סט נוכחי</label><input id="liveSet" type="number" min="1" value="1"></div>
-   <div><label for="liveWeight">משקל (ק״ג)</label><input id="liveWeight" type="number" step="0.5" inputmode="decimal" placeholder="0"></div>
+   <div><label for="liveWeight">משקל (ק״ג)</label><input id="liveWeight" type="number" step="0.5" inputmode="decimal" placeholder="0"><small id="liveLastWeight" class="muted last-weight"></small></div>
    <div><label for="liveReps">חזרות</label><input id="liveReps" type="number" inputmode="numeric" placeholder="10"></div>
   </div>
   <div class="live-actions"><button id="liveCompleteSet" class="primary">סיימתי סט</button><button id="liveSkipExercise" class="secondary">תרגיל הבא</button></div>
   <div id="liveRestBox" class="live-timer-box hidden"><div class="live-timer" id="liveRestTimer">01:30</div><div class="row" style="padding:0 12px 12px"><button id="liveRestPause" class="secondary">השהה</button><button id="liveRestReset" class="secondary">איפוס מנוחה</button></div></div>
  </div>
 </div>
+<section id="workoutSummary" class="workout-summary hidden" aria-labelledby="summaryTitle">
+ <div class="summary-content">
+  <section class="card">
+   <h2 id="summaryTitle">כל הכבוד! סיימת את האימון</h2>
+   <p id="summaryCount" class="muted"></p>
+   <div id="summaryExercises"></div>
+   <label for="summaryNote">הערה לאימון (אופציונלי)</label>
+   <textarea id="summaryNote" class="summary-note" maxlength="1000" placeholder="למשל: כאב בכתף, היה קל"></textarea>
+   <button id="summaryHome" class="primary" type="button" style="width:100%;margin-top:12px">חזרה למסך הראשי</button>
+  </section>
+ </div>
+</section>
 <dialog id="exerciseDemo" class="exercise-demo" aria-labelledby="demoTitle" aria-describedby="demoInstructions">
  <div class="demo-head"><h2 id="demoTitle"></h2><button id="demoClose" class="demo-close" type="button" aria-label="סגור הדגמה">סגירה</button></div>
  <div class="demo-content">
@@ -322,7 +365,8 @@ const workouts={
  ["פלאנק צדי","2 × 20 שניות לכל צד","החזק גוף בקו ישר; אפשר להתחיל כשהברכיים על הרצפה.","https://images.openai.com/static-rsc-4/OKrUb2CX2QB-F-FCINmCajUL66jkWJ4QXBJ9D93Txc1NYekS8yxDQZJwBAAh5r9o0kb1XGn-droKX0nbR-1jGe7YH8LnD57n7IE_uHizdUTTKLdFPrHnvpIA3lG7l7YVHgOCuBFikq22iEjfHVKRkBn3VlFf-aSwXDgn-NWuyNk?purpose=inline"]]}
 };
 const icons=["🏋️","🦵","💪","↘️","🧘","⏱️"];
-let selected="sun",done=JSON.parse(localStorage.getItem("kfit_done")||"{}");
+let selected=localStorage.getItem("kfit_selected_day")||"sun",done=JSON.parse(localStorage.getItem("kfit_done")||"{}");
+if(!workouts[selected])selected="sun";
 let measures=JSON.parse(localStorage.getItem("kfit_measures")||"[]");
 let logs=JSON.parse(localStorage.getItem("kfit_logs")||"[]");
 let bloodPressureRecords=JSON.parse(localStorage.getItem("kfit_blood_pressure")||"[]");
@@ -330,6 +374,8 @@ let workoutHistory=JSON.parse(localStorage.getItem("kfit_workout_history")||"[]"
 let seconds=90, timer=null, paused=false;
 let liveIndex=0, liveSet=1, liveStarted=false;
 let liveWorkoutStartedAt=0;
+let liveSessionLogs=[];
+let liveSummaryId="";
 let liveRestSeconds=90, liveRestTimer=null, liveRestPaused=false;
 const $=id=>document.getElementById(id);
 const localIsoDate=date=>{let d=new Date(date);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
@@ -344,10 +390,27 @@ function getProgramWeek(){
  const elapsed=Math.floor((today-start)/86400000/7);
  return Math.max(1,Math.min(12,elapsed+1));
 }
-let currentWeek=getProgramWeek();
+const storedWeek=Number(localStorage.getItem("kfit_selected_week"));
+let currentWeek=Number.isInteger(storedWeek)&&storedWeek>=1&&storedWeek<=12?storedWeek:getProgramWeek();
 let doneByWeek=JSON.parse(localStorage.getItem("kfit_done_by_week")||"{}");
 if(!doneByWeek[1] && Object.keys(done).length){doneByWeek[1]=done;localStorage.setItem("kfit_done_by_week",JSON.stringify(doneByWeek))}
 done=doneByWeek[currentWeek]||{};
+let savedLiveWorkout=null;
+try{savedLiveWorkout=JSON.parse(localStorage.getItem("kfit_active_workout")||"null")}catch(error){console.error("Unable to restore active workout",error)}
+if(savedLiveWorkout&&(!workouts[savedLiveWorkout.day]||!Number.isInteger(savedLiveWorkout.index)||savedLiveWorkout.index<0||savedLiveWorkout.index>=workouts[savedLiveWorkout.day].items.length||!Array.isArray(savedLiveWorkout.logs)))savedLiveWorkout=null;
+let savedSummaryId=localStorage.getItem("kfit_pending_summary")||"";
+
+function prescriptionText(value){
+ const match=value.match(/^(\d+)\s*×\s*(.+)$/);
+ if(!match)return value;
+ let reps=match[2];
+ if(!reps.includes("שניות"))reps=reps.replace(/ לכל (צד|רגל)$/, " חזרות לכל $1").replace(/^\d+(?:[–-]\d+)?$/, "$& חזרות");
+ return `${match[1]} סטים × ${reps}`;
+}
+function lastLoggedWeight(exercise){
+ const entry=logs.slice().reverse().find(item=>item.exercise===exercise&&item.weight!==""&&item.weight!==undefined&&item.weight!==null);
+ return entry?String(entry.weight):"";
+}
 
 function saveDone(){
  doneByWeek[currentWeek]=done;
@@ -355,18 +418,19 @@ function saveDone(){
  localStorage.setItem("kfit_done",JSON.stringify(done));
 }
 function recordWorkoutCompletion(durationSeconds=0){
- const entry={date:todayIso(),day:selected,title:workouts[selected].title,week:currentWeek,durationSeconds};
+ const entry={date:todayIso(),day:selected,title:workouts[selected].name,week:currentWeek,durationSeconds,completedExercises:workouts[selected].items.length,exercises:workouts[selected].items.map(item=>({name:item[0],loads:[]})),note:""};
  try{localStorage.setItem("kfit_workout_history",JSON.stringify([...workoutHistory,entry]))}
  catch(error){console.error("Unable to save workout history",error);alert("האימון הושלם, אך לא ניתן לשמור את היסטוריית האימונים. בדוק את שטח האחסון ונסה שוב.");return false}
  workoutHistory.push(entry);
  return true;
 }
 function renderWeek(){
- currentWeek=getProgramWeek();
  done=doneByWeek[currentWeek]||{};
+ localStorage.setItem("kfit_selected_week",String(currentWeek));
  $("weekStat").textContent=`${currentWeek}/12`;
- $("weekLabel").textContent=currentWeek;
- $("heroWeek").textContent=currentWeek;
+ const weekSelect=$("weekSelect");
+ if(!weekSelect.options.length)weekSelect.replaceChildren(...Array.from({length:12},(_,index)=>new Option(`שבוע ${index+1} מתוך 12`,String(index+1))));
+ weekSelect.value=String(currentWeek);
  $("measureWeek").value=String(currentWeek);
  const start=new Date(planStart+"T00:00:00");
  const weekStart=new Date(start);weekStart.setDate(start.getDate()+((currentWeek-1)*7));
@@ -375,8 +439,9 @@ function renderWeek(){
  $("weekDateLabel").textContent=`${format(weekStart)}–${format(weekEnd)}`;
 }
 function renderDays(){
+ localStorage.setItem("kfit_selected_day",selected);
  $("dayButtons").innerHTML=Object.entries(workouts).map(([id,w])=>`<button class="daybtn ${id===selected?'active':''}" data-day="${id}">${w.name}<br><small>${w.title}</small></button>`).join("");
- document.querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>{selected=b.dataset.day;renderDays();renderWorkout()});
+ document.querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>{selected=b.dataset.day;localStorage.setItem("kfit_selected_day",selected);renderDays();renderWorkout()});
 }
 function renderWorkout(){
  let w=workouts[selected],checks=done[selected]||[];
@@ -386,14 +451,16 @@ function renderWorkout(){
  $("workoutBar").style.width=workoutPercent+"%";
  $("heroWorkoutTitle").textContent=w.title;
  $("heroWorkoutSub").textContent=w.name+" · "+w.items.length+" תרגילים";
+ const todayWorkoutId={0:"sun",2:"tue",4:"thu"}[new Date().getDay()];
+ $("heroWorkoutBadge").textContent=`${selected===todayWorkoutId?"האימון הפעיל":`האימון של ${w.name}`} · שבוע ${currentWeek}`;
  $("heroPercent").textContent=workoutPercent+"% הושלם";
- $("exerciseList").innerHTML=w.items.map((it,i)=>`<div class="exercise">${it[3]?`<img class="exerciseImage" src="${it[3]}" alt="${it[0]}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling?.classList.remove('hidden')"><div class="thumb hidden">${icons[i]}</div>`:`<div class="thumb">${icons[i]}</div>`}<div><strong>${i+1}. ${it[0]}</strong><small>${it[1]}</small><div><button class="secondary" style="padding:5px 8px;margin-top:5px;font-size:11px" data-demo="${i}" type="button">▶ הצג הדגמה</button></div></div><input class="check" type="checkbox" data-check="${i}" ${checks.includes(i)?"checked":""} aria-label="סמן בוצע"></div>`).join("");
+ $("exerciseList").innerHTML=w.items.map((it,i)=>`<div class="exercise">${it[3]?`<img class="exerciseImage" src="${it[3]}" alt="${it[0]}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling?.classList.remove('hidden')"><div class="thumb hidden">${icons[i]}</div>`:`<div class="thumb">${icons[i]}</div>`}<div><strong>${i+1}. ${it[0]}</strong><small>${prescriptionText(it[1])}</small><div><button class="secondary" style="padding:5px 8px;margin-top:5px;font-size:11px" data-demo="${i}" type="button">▶ הצג הדגמה</button></div></div><input class="check" type="checkbox" data-check="${i}" ${checks.includes(i)?"checked":""} aria-label="סמן בוצע"></div>`).join("");
  document.querySelectorAll("[data-check]").forEach(c=>c.onchange=()=>{let i=+c.dataset.check;done[selected]=done[selected]||[];const wasComplete=done[selected].length===workouts[selected].items.length;done[selected]=c.checked?[...new Set([...done[selected],i])]:done[selected].filter(x=>x!==i);saveDone();if(!wasComplete&&done[selected].length===workouts[selected].items.length)recordWorkoutCompletion();renderWorkout()});
  document.querySelectorAll("#exerciseList [data-demo]").forEach(b=>b.onclick=()=>openExerciseDemo(w.items[+b.dataset.demo]));
 }
 function renderLibrary(){
  const items=Object.values(workouts).flatMap(w=>w.items);
- $("libraryList").innerHTML=items.map((it,i)=>`<section class="card"><div class="row" style="align-items:flex-start">${it[3]?`<img class="exerciseImage" style="width:96px;height:96px" src="${it[3]}" alt="${it[0]}" loading="lazy">`:""}<div style="flex:1"><h3>${it[0]}</h3><div class="pill">${it[1]}</div><p class="muted">${it[2]}</p><button class="secondary" type="button" data-library-demo="${i}">▶ הצג הדגמה</button></div></div></section>`).join("");
+ $("libraryList").innerHTML=items.map((it,i)=>`<section class="card"><div class="row" style="align-items:flex-start">${it[3]?`<img class="exerciseImage" style="width:96px;height:96px" src="${it[3]}" alt="${it[0]}" loading="lazy">`:""}<div style="flex:1"><h3>${it[0]}</h3><div class="pill">${prescriptionText(it[1])}</div><p class="muted">${it[2]}</p><button class="secondary" type="button" data-library-demo="${i}">▶ הצג הדגמה</button></div></div></section>`).join("");
  document.querySelectorAll("#libraryList [data-library-demo]").forEach(b=>b.onclick=()=>openExerciseDemo(items[+b.dataset.libraryDemo]));
 }
 function openExerciseDemo(item){
@@ -411,7 +478,7 @@ function openExerciseDemo(item){
  $("demoTitle").textContent=name;
  $("demoImage").alt=`הדגמת ${name}`;
  $("demoInstructions").textContent=item[2];
- $("demoCount").textContent=item[1];
+ $("demoCount").textContent=prescriptionText(item[1]);
  $("demoStart").textContent=cues.start;
  $("demoMove").textContent=cues.move;
  $("demoMotion").textContent=cues.arrow;
@@ -428,24 +495,46 @@ function renderLiveExercise(){
  if(liveIndex>=items.length){finishWorkout();return}
  const item=items[liveIndex];
  $("liveWorkoutTitle").textContent=workouts[selected].title;
- $("liveExerciseCount").textContent=`תרגיל ${liveIndex+1} מתוך ${items.length}`;
+ $("liveExerciseCount").textContent=`תרגיל ${liveIndex+1} מתוך ${items.length} · ${prescriptionText(item[1])}`;
  $("liveExerciseTitle").textContent=item[0];
  $("liveExerciseGuide").textContent=item[2];
  $("liveSet").value=liveSet;
+ $("liveWeight").value=lastLoggedWeight(item[0]);
+ const lastWeight=lastLoggedWeight(item[0]);
+ $("liveLastWeight").textContent=`עומס אחרון: ${lastWeight?`${lastWeight} ק״ג`:"אין רישום קודם"}`;
+ const image=$("liveExerciseImage"),fallback=$("liveExerciseFallback");
+ image.alt=`הדגמת ${item[0]}`;
+ image.hidden=true;fallback.hidden=false;fallback.textContent=icons[liveIndex%icons.length];
+ image.onload=()=>{image.hidden=false;fallback.hidden=true};
+ image.onerror=()=>{image.hidden=true;fallback.hidden=false};
+ if(item[3])image.src=item[3];else image.removeAttribute("src");
  $("liveProgressBar").style.width=Math.round(liveIndex/items.length*100)+"%";
+ saveActiveWorkout();
+}
+function saveActiveWorkout(){
+ if(!liveStarted)return;
+ const state={day:selected,week:currentWeek,index:liveIndex,set:liveSet,startedAt:liveWorkoutStartedAt,weight:$("liveWeight").value,reps:$("liveReps").value,logs:liveSessionLogs,restSeconds:liveRestSeconds,restVisible:!$("liveRestBox").classList.contains("hidden")};
+ localStorage.setItem("kfit_active_workout",JSON.stringify(state));
 }
 function startWorkout(){
  liveIndex=0;liveSet=1;liveStarted=true;
  liveWorkoutStartedAt=Date.now();
+ liveSessionLogs=[];
+ $("liveReps").value="";
+ $("liveRestBox").classList.add("hidden");
  $("liveWorkout").classList.remove("hidden");
  renderLiveExercise();
 }
 function startLiveRest(){
  $("liveRestBox").classList.remove("hidden");
- if(liveRestTimer)clearInterval(liveRestTimer);
  liveRestSeconds=90;liveRestPaused=false;
  $("liveRestPause").textContent="השהה";
  updateLiveRest();
+ runLiveRestTimer();
+ saveActiveWorkout();
+}
+function runLiveRestTimer(){
+ if(liveRestTimer)clearInterval(liveRestTimer);
  liveRestTimer=setInterval(()=>{if(!liveRestPaused&&liveRestSeconds>0){liveRestSeconds--;updateLiveRest()}else if(liveRestSeconds===0){clearInterval(liveRestTimer);liveRestTimer=null;$("liveRestTimer").textContent="מנוחה הסתיימה!"}},1000);
 }
 function updateLiveRest(){ $("liveRestTimer").textContent=String(Math.floor(liveRestSeconds/60)).padStart(2,"0")+":"+String(liveRestSeconds%60).padStart(2,"0") }
@@ -454,20 +543,53 @@ function completeLiveSet(){
  const weight=$("liveWeight").value;
  const reps=$("liveReps").value;
  if(!weight&&!reps){alert("הזן משקל וחזרות כדי לשמור את הסט");return}
- logs.push({date:new Date().toLocaleDateString("he-IL"),exercise,weight,reps,set:liveSet,week:currentWeek});
+ const entry={date:new Date().toLocaleDateString("he-IL"),exercise,weight,reps,set:liveSet,week:currentWeek};
+ logs.push(entry);
+ liveSessionLogs.push(entry);
  localStorage.setItem("kfit_logs",JSON.stringify(logs));
  liveSet++;
  $("liveSet").value=liveSet;
+ $("liveReps").value="";
+ saveActiveWorkout();
  renderMeasures();
  startLiveRest();
 }
 function finishWorkout(){
+ if(liveRestTimer){clearInterval(liveRestTimer);liveRestTimer=null}
+ const completedNames=new Set(liveSessionLogs.map(log=>log.exercise));
+ const entry={id:`${todayIso()}-${Date.now()}-${selected}`,date:todayIso(),day:selected,title:workouts[selected].name,week:currentWeek,durationSeconds:Math.max(0,Math.round((Date.now()-liveWorkoutStartedAt)/1000)),completedExercises:completedNames.size,exercises:workouts[selected].items.map(item=>({name:item[0],loads:liveSessionLogs.filter(log=>log.exercise===item[0]).map(log=>log.weight).filter(weight=>weight!==""&&weight!==undefined)})),note:""};
+ const updated=[...workoutHistory,entry];
+ try{localStorage.setItem("kfit_workout_history",JSON.stringify(updated))}
+ catch(error){console.error("Unable to save workout history",error);alert("האימון הסתיים, אך לא ניתן לשמור את היסטוריית האימונים. בדוק את שטח האחסון ונסה שוב.");return}
+ workoutHistory=updated;
+ liveStarted=false;
+ liveSummaryId=entry.id;
+ localStorage.setItem("kfit_pending_summary",liveSummaryId);
+ localStorage.removeItem("kfit_active_workout");
  $("liveWorkout").classList.add("hidden");
- if(liveRestTimer)clearInterval(liveRestTimer);
  $("liveProgressBar").style.width="100%";
- recordWorkoutCompletion(Math.max(0,Math.round((Date.now()-liveWorkoutStartedAt)/1000)));
  done[selected]=workouts[selected].items.map((_,i)=>i);
- saveDone();renderWorkout();
+ saveDone();renderWorkout();renderMeasures();renderWorkoutSummary(entry);
+}
+function renderWorkoutSummary(entry){
+ $("summaryTitle").textContent=`כל הכבוד! סיימת את האימון`;
+ $("summaryCount").textContent=`${entry.completedExercises??0} מתוך ${workouts[entry.day].items.length} תרגילים בוצעו · ${entry.title}`;
+ const list=$("summaryExercises");list.replaceChildren();
+ entry.exercises?.forEach(exercise=>{
+  const row=document.createElement("div");row.className="summary-exercise";
+  const name=document.createElement("strong");name.textContent=exercise.name;
+  const loads=document.createElement("span");loads.className="muted";
+  const values=[...new Set((exercise.loads||[]).filter(value=>value!==""&&value!==undefined))];
+  loads.textContent=values.length?`${values.join(" / ")} ק״ג`:"לא נרשם עומס";
+  row.append(name,loads);list.append(row);
+ });
+ $("summaryNote").value=entry.note||"";
+ $("workoutSummary").classList.remove("hidden");
+}
+function saveSummaryNote(){
+ const updated=workoutHistory.map(entry=>entry.id===liveSummaryId?{...entry,note:$("summaryNote").value}:entry);
+ localStorage.setItem("kfit_workout_history",JSON.stringify(updated));
+ workoutHistory=updated;
 }
 function lineChart(containerId, series, options={}){
  const container=$(containerId);
@@ -523,16 +645,18 @@ function renderLoadChart(){
  lineChart("loadChart",[{values,color:"#ef7157",unit:"ק״ג"}],{fixedMin:0});
 }
 function renderMeasures(){
- const latestWeight=[...measures].reverse().find(m=>m.weight);
- const latestWaist=[...measures].reverse().find(m=>m.waist);
+ const orderedMeasures=measures.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+ const latestWeight=orderedMeasures.find(m=>m.weight);
+ const latestWaist=orderedMeasures.find(m=>m.waist);
  $("metricWeight").textContent=latestWeight?latestWeight.weight+" ק״ג":"—";
  $("metricWaist").textContent=latestWaist?latestWaist.waist+" ס״מ":"—";
+ $("weightStat").textContent=latestWeight?latestWeight.weight:"85";
  $("metricLogs").textContent=logs.length;
  const measureList=$("measureList");measureList.replaceChildren();
  if(measures.length)measures.slice().reverse().forEach(m=>{const row=document.createElement("div");row.className="row";row.style.cssText="padding:9px 0;border-bottom:1px solid var(--line)";const date=document.createElement("span");date.textContent=`${m.date} · שבוע ${m.week}`;const values=document.createElement("strong");values.textContent=`${m.weight||"—"} ק״ג · ${m.waist||"—"} ס״מ`;row.append(date,values);measureList.append(row)});
  else measureList.textContent="עדיין אין מדידות. הוסף את המדידה הראשונה שלך.";
  const logList=$("logList");logList.replaceChildren();
- if(logs.length)logs.slice().reverse().forEach(item=>{const row=document.createElement("div");row.style.cssText="padding:7px 0;border-bottom:1px solid var(--line)";row.textContent=`${item.date} · ${item.exercise}: ${item.weight||"—"} ק״ג × ${item.reps||"—"} חזרות`;logList.append(row)});
+ if(logs.length)logs.slice().reverse().forEach(item=>{const row=document.createElement("div");row.style.cssText="padding:7px 0;border-bottom:1px solid var(--line)";row.textContent=`${item.date} · ${item.exercise}: ${item.weight||"—"} ק״ג · ${item.reps||"—"} חזרות`;logList.append(row)});
  else logList.textContent="אין רישומי תרגילים עדיין.";
  renderBodyChart();renderLoadChart();renderWorkoutHistory();
 }
@@ -542,8 +666,8 @@ function renderWorkoutHistory(){
  const container=$("workoutHistory");
  container.replaceChildren();
  if(!workoutHistory.length){container.textContent="עדיין לא הושלמו אימונים.";return}
- const entries=workoutHistory.slice().reverse().slice(0,8);
- entries.forEach(entry=>{
+ const entries=workoutHistory.map((entry,index)=>({entry,index})).sort((a,b)=>b.entry.date.localeCompare(a.entry.date)||b.index-a.index);
+ entries.slice(0,8).forEach(({entry})=>{
   const row=document.createElement("div");
   row.className="row";
   row.style.cssText="padding:9px 0;border-bottom:1px solid var(--line)";
@@ -553,6 +677,19 @@ function renderWorkoutHistory(){
   const duration=entry.durationSeconds>=60?` · ${Math.round(entry.durationSeconds/60)} דק׳`:"";
   detail.textContent=`${entry.title} · שבוע ${entry.week}${duration}`;
   row.append(date,detail);container.append(row);
+ });
+ const fullHistory=$("completedWorkoutHistory");
+ fullHistory.replaceChildren();
+ if(!entries.length){fullHistory.textContent="עדיין לא הושלמו אימונים.";return}
+ entries.forEach(({entry})=>{
+  const row=document.createElement("div");row.className="history-entry";
+  const date=document.createElement("span");date.textContent=new Date(`${entry.date}T00:00:00`).toLocaleDateString("he-IL");
+  const detail=document.createElement("div");detail.className="history-detail";
+  const title=document.createElement("strong");title.textContent=entry.title||workouts[entry.day].name;
+  const count=document.createElement("div");count.className="muted";count.textContent=`${entry.completedExercises??workouts[entry.day].items.length} תרגילים הושלמו`;
+  detail.append(title,count);
+  if(entry.note){const note=document.createElement("div");note.className="muted history-note";note.textContent=`הערה: ${entry.note}`;detail.append(note)}
+  row.append(date,detail);fullHistory.append(row);
  });
 }
 function saveBloodPressureRecords(records){
@@ -566,6 +703,7 @@ function renderBloodPressure(){
  rows.replaceChildren();
  const count=bloodPressureRecords.length;
  $("bloodPressureCount").textContent=`${count} ${count===1?"מדידה":"מדידות"}`;
+ renderBloodPressureChart();
  if(!bloodPressureRecords.length){
   const row=document.createElement("tr"),cell=document.createElement("td");
   cell.colSpan=4;cell.className="bp-empty";cell.textContent="עדיין לא נשמרו מדידות.";
@@ -591,6 +729,36 @@ function renderBloodPressure(){
   actionCell.append(deleteButton);row.append(dateCell,pressureCell,rateCell,actionCell);rows.append(row);
  });
 }
+function renderBloodPressureChart(){
+ const container=$("bloodPressureChart");
+ if(bloodPressureRecords.length<2){container.innerHTML='<div class="chart-empty">נדרשות לפחות שתי מדידות להצגת הגרף.</div>';return}
+ const readings=bloodPressureRecords.map((reading,index)=>({reading,index})).sort((a,b)=>a.reading.date.localeCompare(b.reading.date)||a.index-b.index);
+ const width=600,height=180,padding={top:14,right:24,bottom:28,left:24};
+ const values=readings.flatMap(({reading})=>[Number(reading.systolic),Number(reading.diastolic)]);
+ const min=Math.min(50,...values)-5,max=Math.max(155,...values)+10,span=max-min;
+ const x=index=>padding.left+(readings.length===1?0:index*(width-padding.left-padding.right)/(readings.length-1));
+ const y=value=>height-padding.bottom-(value-min)/span*(height-padding.top-padding.bottom);
+ let grid="";
+ for(let i=0;i<5;i++){const gy=padding.top+i*(height-padding.top-padding.bottom)/4;grid+=`<line x1="${padding.left}" y1="${gy}" x2="${width-padding.right}" y2="${gy}" stroke="#e4e9e1"/>`}
+ const thresholds=[{value:135,label:"135",color:"#bd7569"},{value:85,label:"85",color:"#bd7569"}];
+ let thresholdLines="";
+ thresholds.forEach(item=>{thresholdLines+=`<line x1="${padding.left}" y1="${y(item.value)}" x2="${width-padding.right}" y2="${y(item.value)}" stroke="${item.color}" stroke-width="1.5" stroke-dasharray="6 5"/><text x="${width-padding.right-3}" y="${y(item.value)-3}" text-anchor="end" font-size="10" fill="${item.color}">${item.label}</text>`});
+ const systolic=readings.map(({reading})=>Number(reading.systolic));
+ const diastolic=readings.map(({reading})=>Number(reading.diastolic));
+ const pointSeries=[{values:systolic,color:"#315d37",threshold:135},{values:diastolic,color:"#4b83c4",threshold:85}];
+ let paths="";
+ pointSeries.forEach(series=>{
+  const points=series.values.map((value,index)=>`${x(index)},${y(value)}`).join(" ");
+  paths+=`<polyline points="${points}" fill="none" stroke="${series.color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+  series.values.forEach((value,index)=>{
+   const alertColor=value>series.threshold?"#d8897c":series.color;
+   paths+=`<circle cx="${x(index)}" cy="${y(value)}" r="4" fill="${alertColor}" stroke="white" stroke-width="1.5"><title>${readings[index].reading.date}: ${value}</title></circle>`;
+  });
+ });
+ let labels="";
+ [0,Math.floor((readings.length-1)/2),readings.length-1].filter((index,i,array)=>array.indexOf(index)===i).forEach(index=>{labels+=`<text x="${x(index)}" y="${height-7}" text-anchor="middle" font-size="10" fill="#738075">${readings[index].reading.date.slice(5)}</text>`});
+ container.innerHTML=`<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="מגמת לחץ דם לאורך זמן"><g>${grid}${thresholdLines}${labels}${paths}</g></svg>`;
+}
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");["plan","progress","bloodPressure","library","guide"].forEach(id=>$(id).classList.toggle("hidden",id!==b.dataset.tab));renderWeek();if(b.dataset.tab==="progress")renderMeasures();if(b.dataset.tab==="bloodPressure")renderBloodPressure()});
 $("exerciseChartSelect").onchange=renderLoadChart;
 $("resetDay").onclick=()=>{if(confirm("לאפס את סימוני האימון הזה?")){done[selected]=[];saveDone();renderWorkout()}};
@@ -603,17 +771,29 @@ $("demoToggle").onclick=()=>{
  elements.forEach(element=>element.style.animationPlayState=paused?"running":"paused");
  $("demoToggle").textContent=paused?"השהה הדגמה":"הפעל הדגמה";
 };
-$("liveClose").onclick=()=>{$("liveWorkout").classList.add("hidden");if(liveRestTimer)clearInterval(liveRestTimer)};
+$("liveClose").onclick=finishWorkout;
 $("liveCompleteSet").onclick=completeLiveSet;
-$("liveSkipExercise").onclick=()=>{liveIndex++;liveSet=1;if(liveRestTimer){clearInterval(liveRestTimer);liveRestTimer=null}$("liveRestBox").classList.add("hidden");renderLiveExercise()};
+$("liveSkipExercise").onclick=()=>{liveIndex++;liveSet=1;$("liveReps").value="";if(liveRestTimer){clearInterval(liveRestTimer);liveRestTimer=null}$("liveRestBox").classList.add("hidden");renderLiveExercise()};
+$("liveDemo").onclick=()=>openExerciseDemo(workouts[selected].items[liveIndex]);
+$("liveWeight").oninput=saveActiveWorkout;
+$("liveReps").oninput=saveActiveWorkout;
+$("summaryNote").onchange=saveSummaryNote;
+$("summaryHome").onclick=()=>{
+ saveSummaryNote();
+ $("workoutSummary").classList.add("hidden");
+ localStorage.removeItem("kfit_pending_summary");
+ liveSummaryId="";
+ window.scrollTo({top:0,behavior:"smooth"});
+};
 $("liveRestPause").onclick=()=>{liveRestPaused=!liveRestPaused;$("liveRestPause").textContent=liveRestPaused?"המשך":"השהה"};
 $("liveRestReset").onclick=()=>{liveRestSeconds=90;liveRestPaused=true;updateLiveRest();$("liveRestPause").textContent="המשך"};
-$("liveSet").onchange=()=>{liveSet=Math.max(1,+$("liveSet").value||1);$("liveSet").value=liveSet};
+$("liveSet").onchange=()=>{liveSet=Math.max(1,+$("liveSet").value||1);$("liveSet").value=liveSet;saveActiveWorkout()};
 $("timerStart").onclick=()=>{$("timerBox").classList.remove("hidden");if(timer)clearInterval(timer);seconds=90;paused=false;updateTimer();timer=setInterval(()=>{if(!paused&&seconds>0){seconds--;updateTimer()}else if(seconds===0){clearInterval(timer);timer=null; $("timerDisplay").textContent="מנוחה הסתיימה!"}},1000)};
 $("timerPause").onclick=()=>{paused=!paused;$("timerPause").textContent=paused?"המשך":"השהה"};
 $("timerReset").onclick=()=>{seconds=90;paused=true;updateTimer();$("timerPause").textContent="המשך"};
 function updateTimer(){$("timerDisplay").textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0")}
-$("planStartDate").onchange=()=>{if(!$("planStartDate").value)return;planStart=$("planStartDate").value;localStorage.setItem("kfit_plan_start",planStart);renderWeek();renderWorkout()};
+$("planStartDate").onchange=()=>{if(!$("planStartDate").value)return;planStart=$("planStartDate").value;localStorage.setItem("kfit_plan_start",planStart);currentWeek=getProgramWeek();localStorage.setItem("kfit_selected_week",String(currentWeek));renderWeek();renderWorkout()};
+$("weekSelect").onchange=()=>{currentWeek=Number($("weekSelect").value);localStorage.setItem("kfit_selected_week",String(currentWeek));done=doneByWeek[currentWeek]||{};renderWeek();renderWorkout();renderMeasures()};
 $("measureDate").value=todayIso();
 $("bloodPressureDate").value=todayIso();
 $("bloodPressureForm").onsubmit=event=>{
@@ -624,14 +804,16 @@ $("bloodPressureForm").onsubmit=event=>{
 };
 $("saveMeasure").onclick=()=>{let m={date:$("measureDate").value,weight:$("measureWeight").value,waist:$("measureWaist").value,week:$("measureWeek").value};if(!m.weight&&!m.waist){alert("הזן משקל או היקף מותניים");return}measures.push(m);localStorage.setItem("kfit_measures",JSON.stringify(measures));$("measureWeight").value="";$("measureWaist").value="";renderMeasures()};
 $("saveLog").onclick=()=>{let x={date:new Date().toLocaleDateString("he-IL"),exercise:$("logExercise").value,weight:$("logWeight").value,reps:$("logReps").value};if(!x.exercise){alert("הזן שם תרגיל");return}logs.push(x);localStorage.setItem("kfit_logs",JSON.stringify(logs));$("logExercise").value="";$("logWeight").value="";$("logReps").value="";renderMeasures()};
-$("exportData").onclick=()=>{let blob=new Blob([JSON.stringify({version:2,planStart,doneByWeek,done,measures,logs,bloodPressureRecords,workoutHistory},null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="kobi-fitness-backup.json";a.click();URL.revokeObjectURL(a.href)};
+$("exportData").onclick=()=>{let blob=new Blob([JSON.stringify({version:2,planStart,selectedDay:selected,selectedWeek:currentWeek,doneByWeek,done,measures,logs,bloodPressureRecords,workoutHistory},null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="kobi-fitness-backup.json";a.click();URL.revokeObjectURL(a.href)};
 function isRecord(value){return value!==null&&typeof value==="object"&&!Array.isArray(value)}
 function isIsoDate(value){if(typeof value!=="string"||! /^\d{4}-\d{2}-\d{2}$/.test(value))return false;const date=new Date(`${value}T00:00:00`);return !Number.isNaN(date.getTime())&&localIsoDate(date)===value}
 function validOptionalNumber(value){return value===""||value===undefined||value===null||(typeof value==="number"&&Number.isFinite(value))||(typeof value==="string"&&value.trim()!==""&&Number.isFinite(Number(value)))}
 function validateBackup(data){
- if(!isRecord(data)||!["planStart","doneByWeek","done","measures","logs","bloodPressureRecords","workoutHistory"].some(key=>Object.hasOwn(data,key)))throw new Error("הקובץ אינו גיבוי תקין של Kobi Fitness.");
+ if(!isRecord(data)||!["planStart","doneByWeek","done","measures","logs","bloodPressureRecords","workoutHistory","selectedDay","selectedWeek"].some(key=>Object.hasOwn(data,key)))throw new Error("הקובץ אינו גיבוי תקין של Kobi Fitness.");
  if(data.version!==undefined&&data.version!==2)throw new Error("גרסת קובץ הגיבוי אינה נתמכת.");
  if(data.planStart!==undefined&&!isIsoDate(data.planStart))throw new Error("תאריך תחילת התוכנית בגיבוי אינו תקין.");
+ if(data.selectedDay!==undefined&&!workouts[data.selectedDay])throw new Error("היום הנבחר בגיבוי אינו תקין.");
+ if(data.selectedWeek!==undefined&&(!Number.isInteger(data.selectedWeek)||data.selectedWeek<1||data.selectedWeek>12))throw new Error("השבוע הנבחר בגיבוי אינו תקין.");
  const isCompletionMap=days=>isRecord(days)&&Object.entries(days).every(([day,checks])=>!!workouts[day]&&Array.isArray(checks)&&checks.every(index=>Number.isInteger(index)&&index>=0&&index<workouts[day].items.length));
  const completion=data.doneByWeek??(data.done?{[currentWeek]:data.done}:{});
  if(!isRecord(completion)||Object.entries(completion).some(([week,days])=>!/^([1-9]|1[0-2])$/.test(week)||!isCompletionMap(days))||(data.done!==undefined&&!isCompletionMap(data.done)))throw new Error("נתוני השלמת האימונים בגיבוי אינם תקינים.");
@@ -642,8 +824,9 @@ function validateBackup(data){
  const importedBloodPressure=data.bloodPressureRecords??[];
  if(!Array.isArray(importedBloodPressure)||importedBloodPressure.some(item=>!isRecord(item)||!isIsoDate(item.date)||!Number.isInteger(Number(item.systolic))||Number(item.systolic)<1||Number(item.systolic)>300||!Number.isInteger(Number(item.diastolic))||Number(item.diastolic)<1||Number(item.diastolic)>200||!Number.isInteger(Number(item.heartRate))||Number(item.heartRate)<1||Number(item.heartRate)>250))throw new Error("רישומי לחץ הדם בגיבוי אינם תקינים.");
  const importedHistory=data.workoutHistory??[];
- if(!Array.isArray(importedHistory)||importedHistory.some(item=>!isRecord(item)||!isIsoDate(item.date)||!workouts[item.day]||typeof item.title!=="string"||item.title.length>120||!Number.isInteger(item.week)||item.week<1||item.week>12||!Number.isFinite(item.durationSeconds)||item.durationSeconds<0))throw new Error("היסטוריית האימונים בגיבוי אינה תקינה.");
- return {planStart:data.planStart||todayIso(),doneByWeek:completion,done:data.done??completion[currentWeek]??{},measures:importedMeasures,logs:importedLogs,bloodPressureRecords:importedBloodPressure,workoutHistory:importedHistory};
+ const validHistoryEntry=item=>isRecord(item)&&isIsoDate(item.date)&&!!workouts[item.day]&&typeof item.title==="string"&&item.title.length<=120&&Number.isInteger(item.week)&&item.week>=1&&item.week<=12&&Number.isFinite(item.durationSeconds)&&item.durationSeconds>=0&&(item.note===undefined||(typeof item.note==="string"&&item.note.length<=1000))&&(item.completedExercises===undefined||(Number.isInteger(item.completedExercises)&&item.completedExercises>=0&&item.completedExercises<=workouts[item.day].items.length))&&(item.exercises===undefined||(Array.isArray(item.exercises)&&item.exercises.every(exercise=>isRecord(exercise)&&typeof exercise.name==="string"&&exercise.name.length<=120&&Array.isArray(exercise.loads)&&exercise.loads.every(validOptionalNumber))));
+ if(!Array.isArray(importedHistory)||importedHistory.some(item=>!validHistoryEntry(item)))throw new Error("היסטוריית האימונים בגיבוי אינה תקינה.");
+ return {planStart:data.planStart||todayIso(),selectedDay:data.selectedDay||"sun",selectedWeek:data.selectedWeek||getProgramWeek(),doneByWeek:completion,done:data.done??completion[currentWeek]??{},measures:importedMeasures,logs:importedLogs,bloodPressureRecords:importedBloodPressure,workoutHistory:importedHistory};
 }
 $("importData").onclick=()=>$("backupFile").click();
 $("backupFile").onchange=async event=>{
@@ -655,6 +838,8 @@ $("backupFile").onchange=async event=>{
   if(!confirm("ייבוא הגיבוי יחליף את הנתונים הקיימים במכשיר הזה. מומלץ לייצא גיבוי של הנתונים הנוכחיים לפני ההמשך. להמשיך?"))return;
   const storageValues={
    kfit_plan_start:imported.planStart,
+   kfit_selected_day:imported.selectedDay,
+   kfit_selected_week:String(imported.selectedWeek),
    kfit_done_by_week:JSON.stringify(imported.doneByWeek),
    kfit_done:JSON.stringify(imported.done),
    kfit_measures:JSON.stringify(imported.measures),
@@ -670,14 +855,40 @@ $("backupFile").onchange=async event=>{
    if(rollbackFailed)throw new Error("ייבוא הגיבוי נכשל ולא ניתן לשחזר את כל הנתונים הקודמים. יצא גיבוי של הנתונים שנשארו במכשיר.");
    throw error;
   }
-  planStart=imported.planStart;doneByWeek=imported.doneByWeek;done=imported.done;measures=imported.measures;logs=imported.logs;bloodPressureRecords=imported.bloodPressureRecords;workoutHistory=imported.workoutHistory;
+  planStart=imported.planStart;selected=imported.selectedDay;currentWeek=imported.selectedWeek;doneByWeek=imported.doneByWeek;done=imported.doneByWeek[currentWeek]||imported.done;measures=imported.measures;logs=imported.logs;bloodPressureRecords=imported.bloodPressureRecords;workoutHistory=imported.workoutHistory;
   $("planStartDate").value=planStart;
   renderWeek();renderWorkout();renderMeasures();renderBloodPressure();
   alert("הגיבוי יובא בהצלחה.");
  }catch(error){console.error("Unable to import Kobi Fitness backup",error);alert(error instanceof SyntaxError?"לא ניתן לקרוא את קובץ הגיבוי. ודא שבחרת קובץ JSON תקין.":error.message||"ייבוא הגיבוי נכשל. הנתונים הקיימים לא הוחלפו.")}
  finally{$("backupFile").value=""}
 };
+if(savedLiveWorkout){
+ selected=savedLiveWorkout.day;
+ currentWeek=Number.isInteger(savedLiveWorkout.week)&&savedLiveWorkout.week>=1&&savedLiveWorkout.week<=12?savedLiveWorkout.week:currentWeek;
+ liveIndex=savedLiveWorkout.index;
+ liveSet=Number.isInteger(savedLiveWorkout.set)&&savedLiveWorkout.set>0?savedLiveWorkout.set:1;
+ liveWorkoutStartedAt=Number.isFinite(savedLiveWorkout.startedAt)?savedLiveWorkout.startedAt:Date.now();
+ liveSessionLogs=savedLiveWorkout.logs;
+ liveStarted=true;
+}
 renderWeek();renderDays();renderWorkout();renderLibrary();renderMeasures();renderBloodPressure();
+if(savedLiveWorkout){
+ $("liveWorkout").classList.remove("hidden");
+ renderLiveExercise();
+ $("liveWeight").value=savedLiveWorkout.weight??lastLoggedWeight(workouts[selected].items[liveIndex][0]);
+ $("liveReps").value=savedLiveWorkout.reps||"";
+ if(savedLiveWorkout.restVisible){
+  liveRestSeconds=Number.isInteger(savedLiveWorkout.restSeconds)&&savedLiveWorkout.restSeconds>=0?savedLiveWorkout.restSeconds:90;
+  $("liveRestBox").classList.remove("hidden");
+  liveRestPaused=false;
+  $("liveRestPause").textContent="השהה";
+  updateLiveRest();runLiveRestTimer();
+ }
+}
+const pendingSummary=workoutHistory.find(entry=>entry.id===savedSummaryId);
+if(pendingSummary){liveSummaryId=pendingSummary.id;renderWorkoutSummary(pendingSummary)}
+else if(savedSummaryId)localStorage.removeItem("kfit_pending_summary");
+window.addEventListener("beforeunload",()=>{if(liveStarted)saveActiveWorkout()});
 if("serviceWorker" in navigator && location.protocol.startsWith("http")){
  navigator.serviceWorker.register("./sw.js").then(registration=>registration.update()).catch(()=>{});
  let refreshing=false;
